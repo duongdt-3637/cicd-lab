@@ -152,3 +152,10 @@
   - FE thì `npm run build` tạo file mới trong container → `s3 sync` upload lại → S3 đổi ngày. CloudFront có thêm 1 dòng trong tab Invalidations.
   - **Idempotent**: chạy lại bao nhiêu lần, kết quả vẫn như nhau. Ví von: thợ so bản vẽ với nhà thật, giống thì không làm gì.
   - Kiểm chứng: log build có `No changes to deploy` · CloudFormation Events không có sự kiện mới. Muốn Lambda đổi thì phải sửa code backend / template rồi deploy.
+- **Webhook (Bước 4): push `main` → CodeBuild tự build.** Ví von: chuông cửa, có người bấm (push) thì mở cửa (build), không phải tự ra kiểm tra.
+  - Cấu hình: Single build · Event type `PUSH` + `START_BUILD` / `HEAD_REF` / `^refs/heads/main$`. Chỉ chọn `PUSH` thì nhánh nào cũng build, nên phải có filter. `^…$` nghĩa là khớp y hệt.
+  - Filter trong 1 group là **AND**, giữa các group là **OR**.
+  - Comment approval (`ALL_PULL_REQUESTS`): PR phải có người comment duyệt mới build. Repo public nên giữ như vậy, để code lạ không chạy bằng service role.
+  - Dùng CodeConnections (GitHub App) thì có thể không thấy webhook ở GitHub *Settings → Webhooks*. Như vậy là bình thường.
+  - Kết quả test: Initiator = `GitHub-Hookshot/...` (build tay ghi tên user). `/api/health_check` trả `deployed_by: codebuild-webhook`, tức Lambda đã tự cập nhật.
+  - Thời gian: build tay (change set rỗng) **52 giây** · build webhook (Lambda thay đổi) **1 phút 27 giây**. Chênh ~35 giây là do CloudFormation thật sự tạo + thực thi change set để update Lambda, không phải do webhook chậm.
