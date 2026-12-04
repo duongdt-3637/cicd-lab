@@ -1,0 +1,940 @@
+{
+  "docId": "p1-fn002-qa",
+  "phase": "P1",
+  "type": "qa",
+  "title": "FN-002 QA検証表",
+  "info": [
+    {
+      "label": "機能",
+      "html": "FN-002 FRAROMS送信 (Phase01)"
+    },
+    {
+      "label": "テスト対象",
+      "html": "Lambda <code>sample-lambda-{stg/prd}</code>、<code>is_fraroms</code> の処理フロー"
+    },
+    {
+      "label": "環境",
+      "html": "stg"
+    },
+    {
+      "label": "テストデータ",
+      "html": "<ul>\n              <li><code>fraroms_130609_20261104140346.csv</code>（26プロファイル）</li>\n              <li><code>fraroms_12910_20261110134336.csv</code>（12プロファイル）</li>\n              <li><code>fraroms_128104_20261112102510.csv</code>（6プロファイル）</li>\n            </ul>"
+    },
+    {
+      "label": "照合データ",
+      "html": "Oracle SAMPLE_DB、FISID 128104（2026-11-12 SELECT実施）"
+    },
+    {
+      "label": "参照資料",
+      "html": "別紙3 構築仕様書, 別紙5 FN-002 機能設計書, 新FRESCOデータ受け渡し方法案20260804.docx, 要件管理表 (20260901)"
+    },
+    {
+      "label": "テスト担当者",
+      "html": ""
+    },
+    {
+      "label": "テスト日 / 更新日",
+      "html": "2026-11-12"
+    }
+  ],
+  "statuses": [
+    {
+      "code": "OK",
+      "name": "OK",
+      "desc": "合格：出力が設計・要件と一致。"
+    },
+    {
+      "code": "NG",
+      "name": "NG",
+      "desc": "不合格：出力が設計と相違しており、コード修正が必要。"
+    },
+    {
+      "code": "Pending",
+      "name": "保留",
+      "desc": "JAFIC様のご確認待ち：仕様が不明確、または矛盾あり。確認事項は備考欄に記載。"
+    },
+    {
+      "code": "TODO",
+      "name": "未確認",
+      "desc": "未確認：stg / AWS での実行、またはDBとの照合が必要。"
+    }
+  ],
+  "rows": [
+    {
+      "no": "1-1",
+      "type": "Lambda・運用",
+      "check": "入力イベント",
+      "expected": "JSON `{FISID, userId, is_tesac, is_fraroms}` を受信",
+      "actual": "4キーすべてをコードで処理",
+      "status": "OK",
+      "source": "構築仕様書 §10",
+      "memo": "",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "1-2",
+      "type": "Lambda・運用",
+      "check": "`is_fraroms=false`",
+      "expected": "FRAROMS CSVを作成しない",
+      "actual": "コード通り",
+      "status": "OK",
+      "source": "構築仕様書 §10",
+      "memo": "",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "1-3",
+      "type": "Lambda・運用",
+      "check": "両フラグとも `false`",
+      "expected": "処理せず、ログ出力",
+      "actual": "「どちらも選択されていない」をログ出力",
+      "status": "OK",
+      "source": "構築仕様書 §10",
+      "memo": "",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "1-4",
+      "type": "Lambda・運用",
+      "check": "FISID未指定 / FISIDにデータなし",
+      "expected": "エラー通知、ログ出力",
+      "actual": "FISID未指定 → 400。FISIDにデータなし：未テスト",
+      "status": "TODO",
+      "source": "構築仕様書 §11",
+      "memo": "stgで存在しないFISIDを指定してテスト",
+      "where": [
+        "Source code",
+        "Lambda stg"
+      ]
+    },
+    {
+      "no": "1-5",
+      "type": "Lambda・運用",
+      "check": "AWS Consoleからの実行",
+      "expected": "Testタブから実行可能、操作マニュアルあり",
+      "actual": "READMEにイベント例あり。正式なマニュアルは未作成",
+      "status": "TODO",
+      "source": "構築仕様書 §10",
+      "memo": "マニュアルが成果物に含まれるか確認",
+      "where": [
+        "AWS Console",
+        "README"
+      ]
+    },
+    {
+      "no": "1-6",
+      "type": "Lambda・運用",
+      "check": "データソース",
+      "expected": "仕様書に「MySQLのSAMPLEスキーマ」と記載",
+      "actual": "コードは **Oracle** を参照（`OracleDbUtil`）",
+      "status": "Pending",
+      "source": "構築仕様書 §6",
+      "memo": "データソースがOracleかMySQLか、JAFIC様に確認（Q7）",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "2-1",
+      "type": "ファイル形式",
+      "check": "ファイル単位",
+      "expected": "1 FISID = 1ファイル、全基本IDを格納",
+      "actual": "サンプル3ファイルとも 1 FISID = 1ファイル",
+      "status": "OK",
+      "source": "設計 §3.5, Q&A No.10/29",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-2",
+      "type": "ファイル形式",
+      "check": "ファイル名",
+      "expected": "`fraroms_{FISID}_{YYYYMMDDHHMMSS}.csv`",
+      "actual": "一致（例: `fraroms_128104_20261112102510.csv`）",
+      "status": "OK",
+      "source": "設計 §3.6",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-3",
+      "type": "ファイル形式",
+      "check": "ファイル名タイムスタンプのタイムゾーン",
+      "expected": "JST / UTC 未確定",
+      "actual": "JST",
+      "status": "Pending",
+      "source": "–",
+      "memo": "JST / UTC のいずれか確認（Q1）",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-4",
+      "type": "ファイル形式",
+      "check": "文字種",
+      "expected": "半角ASCII、BOMなし",
+      "actual": "130609、12910：ASCII。128104：非ASCII 6行（Station全角）、UTF-8で出力",
+      "status": "OK",
+      "source": "docx, Q&A No.9",
+      "memo": "全角の扱いは2-5参照",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-5",
+      "type": "ファイル形式",
+      "check": "Station全角時の文字コード",
+      "expected": "Q&A No.9で全角は許容；文字コードは未確定",
+      "actual": "UTF-8。128104：`Ｓ５…Ｓ１`、`Ｓ2.5`（全角・半角混在）",
+      "status": "Pending",
+      "source": "Q&A No.9",
+      "memo": "文字コード（UTF-8か）および全角→半角変換の要否を確認（Q2）",
+      "where": [
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-6",
+      "type": "ファイル形式",
+      "check": "改行コード",
+      "expected": "LF（CRLF不可）",
+      "actual": "3ファイルともLF（CR 0件）",
+      "status": "OK",
+      "source": "docx",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-7",
+      "type": "ファイル形式",
+      "check": "区切り文字",
+      "expected": "カンマ",
+      "actual": "カンマ",
+      "status": "OK",
+      "source": "docx",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "3-1",
+      "type": "ファイル形式",
+      "check": "1行目",
+      "expected": "`NumberOfProfiles,N`",
+      "actual": "3ファイルとも **なし**。ファイルが `Time(UTC)` から開始",
+      "status": "NG",
+      "source": "docx, Q&A No.14",
+      "memo": "先頭行を追加するようコード修正",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "3-2",
+      "type": "ファイル形式",
+      "check": "Nの値",
+      "expected": "= ファイル内の基本ID数（128104：6）",
+      "actual": "1行目がないため確認不可",
+      "status": "TODO",
+      "source": "docx",
+      "memo": "3-1修正後に再確認",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "3-3",
+      "type": "ファイル形式",
+      "check": "カンマ後のスペース、1行目後の空行",
+      "expected": "docxの例：`NumberOfProfiles, 103` + 空行1行",
+      "actual": "–",
+      "status": "Pending",
+      "source": "docx, Q&A No.25",
+      "memo": "スペース・空行の要否を確認（Q3）",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-1",
+      "type": "CSVの内容",
+      "check": "キーの順序",
+      "expected": "Time(UTC) → Latitude → Longitude → Institution → Ship → CallSign → Station → Instrument → NumberOfLevels",
+      "actual": "順序通り",
+      "status": "OK",
+      "source": "設計 §3.4, docx",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-2",
+      "type": "CSVの内容",
+      "check": "Time(UTC) の形式",
+      "expected": "`YYYYMMDDTHH:MM:SS`（例: `20240902T23:07:00`）",
+      "actual": "`2024-09-02T23:07:00`（`-` あり）",
+      "status": "NG",
+      "source": "設計 §3.4, Q&A No.22",
+      "memo": "`native.py`（`_utc_iso`）の形式を修正",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-3",
+      "type": "CSVの内容",
+      "check": "Time(UTC) の値",
+      "expected": "観測開始年月日 + 観測開始時間 (JST) − 9h",
+      "actual": "コードで9時間を減算。DBとの値照合は未実施",
+      "status": "TODO",
+      "source": "設計 §3.4",
+      "memo": "128104の観測開始年月日/時間とファイルを照合",
+      "where": [
+        "Source code",
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "4-4",
+      "type": "CSVの内容",
+      "check": "JST 09:00前の時刻",
+      "expected": "前日に繰り下げ（例: 20260708 0530 → 20260707T20:30:00）",
+      "actual": "128104 プロファイル1は `2024-09-02T23:07:00` → DBが2024-09-03 08:07 JSTであれば正しい",
+      "status": "TODO",
+      "source": "設計 §3.4",
+      "memo": "DBで確認（128104が該当ケース）",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "4-5",
+      "type": "CSVの内容",
+      "check": "Latitude",
+      "expected": "`DD.ddddd,N/S`；DD + MM/60 + SS/3600、小数5桁（例: 34.3535 → 34.59306）",
+      "actual": "形式は正しい（`39.18333,N`）。値はDB未照合",
+      "status": "TODO",
+      "source": "設計 §3.4",
+      "memo": "開始測点位置＿緯度と照合",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "4-6",
+      "type": "CSVの内容",
+      "check": "Longitude",
+      "expected": "`DDD.ddddd,E/W`、変換方法はLatitudeと同様",
+      "actual": "形式は正しい（`139.36667,E`）。値はDB未照合",
+      "status": "TODO",
+      "source": "設計 §3.4",
+      "memo": "開始測点位置＿経度と照合",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "4-7",
+      "type": "CSVの内容",
+      "check": "Institution",
+      "expected": "マスタDT-002の略称 / 英語名（例: `tks`）",
+      "actual": "コード値：`410101`（130609）、`170100`（128104）",
+      "status": "NG",
+      "source": "設計 §3.4, Q&A No.18",
+      "memo": "DT-002の内容・格納先が未定（Q5）",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-8",
+      "type": "CSVの内容",
+      "check": "Ship",
+      "expected": "マスタDT-002の船名",
+      "actual": "コード値：`4111`、`1711`",
+      "status": "NG",
+      "source": "設計 §3.4",
+      "memo": "4-7と同様",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-9",
+      "type": "CSVの内容",
+      "check": "CallSign",
+      "expected": "マスタDT-002のコールサイン",
+      "actual": "コード値、Shipと同一（`1711`）",
+      "status": "NG",
+      "source": "設計 §3.4",
+      "memo": "4-7と同様",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-10",
+      "type": "CSVの内容",
+      "check": "Station",
+      "expected": "= 測点観測＿基本.観測点番号",
+      "actual": "`EH0`（130609）；`Ｓ５`、`Ｓ2.5`（128104）はDB値のまま",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "全角は2-5参照",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-11",
+      "type": "CSVの内容",
+      "check": "Instrument",
+      "expected": "= 測点観測＿項目.測器名",
+      "actual": "`RINKO-Profiler`、`ASTD152`",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-12",
+      "type": "CSVの内容",
+      "check": "NumberOfLevels",
+      "expected": "= 基本IDの出力データ行数",
+      "actual": "12910（12プロファイル）および128104（309/165/320/104/52/46）で一致",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "",
+      "where": [
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-13",
+      "type": "CSVの内容",
+      "check": "空行",
+      "expected": "NumberOfLevelsの後に空行1行",
+      "actual": "あり",
+      "status": "OK",
+      "source": "Q&A No.25",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-14",
+      "type": "CSVの内容",
+      "check": "Depthの単位",
+      "expected": "ヘッダーにdbar / mを記載",
+      "actual": "なし",
+      "status": "Pending",
+      "source": "Q&A No.17",
+      "memo": "単位の記載方法を確認（Q4）",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-1",
+      "type": "CSVの内容",
+      "check": "ヘッダー行",
+      "expected": "`Depth,Temperature,Salinity`",
+      "actual": "あり",
+      "status": "OK",
+      "source": "docx",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-2",
+      "type": "CSVの内容",
+      "check": "行数",
+      "expected": "= NumberOfLevels",
+      "actual": "一致（4-12参照）",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "",
+      "where": [
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-3",
+      "type": "CSVの内容",
+      "check": "Depth",
+      "expected": "小数3桁。データ項目コード = `Pressure_kPa` の場合は圧力、それ以外は深度",
+      "actual": "130609：`0.100`。128104（項目 `Depth_m`）：深度を使用、0.000 → 308.000",
+      "status": "OK",
+      "source": "設計 §3.2",
+      "memo": "",
+      "where": [
+        "Source code",
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-4",
+      "type": "CSVの内容",
+      "check": "Temperature",
+      "expected": "小数4桁、= 水温＿ｔ９０",
+      "actual": "130609：`26.0970`。128104：t90がNULLのため999.9999（5-13参照）",
+      "status": "OK",
+      "source": "設計 §3.2",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-5",
+      "type": "CSVの内容",
+      "check": "Salinity",
+      "expected": "小数4桁、= 塩分＿ＰＳ",
+      "actual": "`30.0400`；128104：~`33.6720`、DB（33.672）と一致",
+      "status": "OK",
+      "source": "設計 §3.2",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "5-6",
+      "type": "CSVの内容",
+      "check": "Temp/Sal NULL",
+      "expected": "`999.9999`",
+      "actual": "コード出力は `999.9999`",
+      "status": "OK",
+      "source": "設計 §3.1, Q&A No.24",
+      "memo": "Q&A No.24で値を再検討中（Q6）",
+      "where": [
+        "Source code",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-7",
+      "type": "CSVの内容",
+      "check": "Depth NULL",
+      "expected": "未定義",
+      "actual": "コードでは **行をスキップ**（出力しない）",
+      "status": "Pending",
+      "source": "–",
+      "memo": "Depth NULLの扱いを確認（Q6）",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "5-8",
+      "type": "CSVの内容",
+      "check": "行の順序",
+      "expected": "深度の昇順",
+      "actual": "昇順、逆転なし（128104）",
+      "status": "OK",
+      "source": "–",
+      "memo": "",
+      "where": [
+        "Source code",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-9",
+      "type": "CSVの内容",
+      "check": "深度の上限",
+      "expected": "上限なし（2500mはTESACのみ適用）",
+      "actual": "コードで **≥ 2500 m** の点を除外：`_section_points` → `_raw_level_points` が `_is_level`（`< 2500`）を使用。オフライン実行で2500.0、2500.3が除外",
+      "status": "NG",
+      "source": "設計 FN-001/002",
+      "memo": "FN-001 3-10のテスト時に発見（2026-11-25）。DBに2500 m超の実データあり（例: FISID 105248、深度最大3103 m）→ CSVで末尾約600 m分が欠落。修正方針：CSVには `_LEVEL_LIMIT` を適用しない",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "5-10",
+      "type": "CSVの内容",
+      "check": "10cmデータ",
+      "expected": "1m単位に集約せず、そのまま出力",
+      "actual": "130609：0.1、0.2…",
+      "status": "OK",
+      "source": "設計 FN-002",
+      "memo": "",
+      "where": [
+        "CSV 130609"
+      ]
+    },
+    {
+      "no": "5-11",
+      "type": "CSVの内容",
+      "check": "プロファイル間の区切り",
+      "expected": "空行なし、最終行の直後に次プロファイルの `Time(UTC)` が続く",
+      "actual": "仕様通り",
+      "status": "OK",
+      "source": "docx",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-12",
+      "type": "CSVの内容",
+      "check": "プロファイルの順序",
+      "expected": "基本IDの昇順",
+      "actual": "基本IDでソート",
+      "status": "OK",
+      "source": "設計 §3.5",
+      "memo": "",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "5-13",
+      "type": "CSVの内容",
+      "check": "t68スケールで登録された水温",
+      "expected": "設計では水温＿ｔ９０（ITS-90）のみ規定；水温＿ｔ６８への言及なし",
+      "actual": "128104：996/996行でTemperature = 999.9999。DB：t68は996/996件、t90は0件（項目 `Temperature_t68_℃`）",
+      "status": "Pending",
+      "source": "設計 §3.1, §3.2; DB 2026-11-12",
+      "memo": "コードは設計通りだが、仕様にt68のケースが未記載。JAFIC様に確認：t90がNULLの場合にt68を使用するか；そのまま出力か、t90に換算するか（T90 = T68 / 1.00024）；塩分＿‰も同様。FN-001も同じ課題",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "6-1",
+      "type": "CSVの内容",
+      "check": "プロファイル数",
+      "expected": "= DB上の当該FISIDの基本ID数",
+      "actual": "128104：ファイル 6 = DB 6",
+      "status": "OK",
+      "source": "DB 2026-11-12",
+      "memo": "130609（26）、12910（12）はDB未照合",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "6-2",
+      "type": "CSVの内容",
+      "check": "プロファイルごとの行数",
+      "expected": "= 有効なDepthを持つ測点観測＿データの行数",
+      "actual": "128104：309/165/320/104/52/46、DBと一致",
+      "status": "OK",
+      "source": "DB 2026-11-12",
+      "memo": "",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "6-3",
+      "type": "CSVの内容",
+      "check": "サンプル値",
+      "expected": "Time、Lat/Lon、先頭/末尾の数行がDB / サンプルxlsxと一致",
+      "actual": "128104：Salinityのサンプル値は一致。Time、Lat/Lonは未照合",
+      "status": "TODO",
+      "source": "別紙3 サンプルデータ",
+      "memo": "4-3〜4-6とあわせて確認",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "7-1",
+      "type": "S3保存・再実行",
+      "check": "TESAC + FRAROMS",
+      "expected": "`FRAROMS/hasTesacFRAROMS/{年}/`",
+      "actual": "コード通り",
+      "status": "TODO",
+      "source": "構築仕様書 §12",
+      "memo": "stgのS3で確認",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "7-2",
+      "type": "S3保存・再実行",
+      "check": "FRAROMSのみ",
+      "expected": "`FRAROMS/JustFRAROMS/{年}/`",
+      "actual": "コード通り",
+      "status": "TODO",
+      "source": "構築仕様書 §12",
+      "memo": "stgのS3で確認",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "7-3",
+      "type": "S3保存・再実行",
+      "check": "フォルダの年",
+      "expected": "FISID内で最初の観測日の年",
+      "actual": "基本ID順で先頭プロファイルのUTC年を使用",
+      "status": "TODO",
+      "source": "構築仕様書 §12",
+      "memo": "テスト：最小の基本IDが最も早い観測日ではないケース；1/1 09:00 JST前の観測",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "7-4",
+      "type": "S3保存・再実行",
+      "check": "年の範囲",
+      "expected": "フォルダ 2026–2031",
+      "actual": "年は動的に作成、上限なし。128104（2024）は2024フォルダに格納",
+      "status": "TODO",
+      "source": "構築仕様書 §12",
+      "memo": "過去データ（2024）の格納先を確認",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "7-5",
+      "type": "S3保存・再実行",
+      "check": "Content-Type",
+      "expected": "`text/csv`",
+      "actual": "コード上は `text/csv`",
+      "status": "TODO",
+      "source": "–",
+      "memo": "S3オブジェクトのメタデータを確認",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "7-6",
+      "type": "S3保存・再実行",
+      "check": "SFTPアクセス",
+      "expected": "FRAROMSユーザーがSFTP接続し、ファイル取得・更新日時の確認が可能",
+      "actual": "コードの管理対象外",
+      "status": "TODO",
+      "source": "構築仕様書 §12, Q&A No.7/20",
+      "memo": "AWS上でTransfer Familyを確認",
+      "where": [
+        "Transfer Family (SFTP)"
+      ]
+    },
+    {
+      "no": "8-1",
+      "type": "S3保存・再実行",
+      "check": "同一FISIDで再実行",
+      "expected": "旧ファイルを `FRAROMS/LogicalDelition/` に移動し、新ファイルを追加",
+      "actual": "コードで `LogicalDelition` へコピー + 削除",
+      "status": "TODO",
+      "source": "設計 §4, Q&A No.21",
+      "memo": "",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "8-2",
+      "type": "S3保存・再実行",
+      "check": "ログ出力",
+      "expected": "旧ファイル名、移動元・移動先をログ出力",
+      "actual": "`archive` ログ + 「既存ファイル…を移動しました」あり",
+      "status": "TODO",
+      "source": "設計 §4",
+      "memo": "",
+      "where": [
+        "Source code",
+        "CloudWatch"
+      ]
+    },
+    {
+      "no": "8-3",
+      "type": "S3保存・再実行",
+      "check": "別フラグで再実行",
+      "expected": "別フォルダ（Just ↔ hasTesac）の旧ファイルも論理削除",
+      "actual": "コード確認済み：`<実行時のフォルダ>/<新CSVの年>/` のみ検索 → 別フォルダの旧CSVが残り、FRA側でCSVが2件存在",
+      "status": "TODO",
+      "source": "設計 §4",
+      "memo": "不具合の疑いあり、優先してテスト。図解・再現手順：タブ **8-3 再実行の不具合**",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "8-4",
+      "type": "S3保存・再実行",
+      "check": "データ修正による年の変更",
+      "expected": "旧年フォルダのファイルも論理削除",
+      "actual": "コードは新ファイルの年でのみアーカイブ → ファイル残存の疑い",
+      "status": "TODO",
+      "source": "設計 §4",
+      "memo": "不具合の疑いあり、優先してテスト",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "8-5",
+      "type": "S3保存・再実行",
+      "check": "接頭辞が重複するFISID",
+      "expected": "`1306` の実行が `130609` のファイルに影響しない",
+      "actual": "`_{FISID}_` / `_{FISID}.` で照合",
+      "status": "TODO",
+      "source": "–",
+      "memo": "",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "9-1",
+      "type": "Lambda・運用",
+      "check": "操作ログ",
+      "expected": "CloudWatchに開始/終了、`userId`、FISID、ファイル名を出力",
+      "actual": "`log_deliver` あり（start, query, csv_built, s3_put, end）",
+      "status": "TODO",
+      "source": "構築仕様書 §11",
+      "memo": "CloudWatchで確認",
+      "where": [
+        "Source code",
+        "CloudWatch"
+      ]
+    },
+    {
+      "no": "9-2",
+      "type": "Lambda・運用",
+      "check": "エラーログ",
+      "expected": "例外内容を明記",
+      "actual": "`s3_put_failed`、`archive_failed` あり。DBエラーは未テスト",
+      "status": "TODO",
+      "source": "構築仕様書 §11",
+      "memo": "",
+      "where": [
+        "Source code",
+        "CloudWatch"
+      ]
+    },
+    {
+      "no": "9-3",
+      "type": "Lambda・運用",
+      "check": "監視",
+      "expected": "CloudWatchにLambdaのアラームを設定",
+      "actual": "IaCに未定義",
+      "status": "TODO",
+      "source": "構築仕様書 §11",
+      "memo": "AWS上で確認",
+      "where": [
+        "CloudWatch"
+      ]
+    },
+    {
+      "no": "9-4",
+      "type": "Lambda・運用",
+      "check": "IAM権限",
+      "expected": "指定ユーザーのみLambdaを実行可能",
+      "actual": "–",
+      "status": "TODO",
+      "source": "構築仕様書 §13",
+      "memo": "AWS上で確認",
+      "where": [
+        "IAM"
+      ]
+    },
+    {
+      "no": "9-5",
+      "type": "Lambda・運用",
+      "check": "実行時間",
+      "expected": "最大のFISIDがタイムアウト（60秒）内に完了",
+      "actual": "–",
+      "status": "TODO",
+      "source": "–",
+      "memo": "",
+      "where": [
+        "Lambda stg",
+        "CloudWatch"
+      ]
+    }
+  ],
+  "footerHtml": "ステータス：<b>OK</b> 合格 · <b>NG</b> 不合格 · <b>保留</b> JAFIC様のご確認待ち（確認事項は備考欄に記載） · <b>未確認</b> stg / AWS での実行による確認が必要です。<br>確認対象：CSV 130609 = <code>fraroms_130609_20261104140346.csv</code>、CSV 12910 = <code>fraroms_12910_20261110134336.csv</code>、CSV 128104 = <code>fraroms_128104_20261112102510.csv</code>（Phase01/OutputFile）；Source code = <code>backend/api/common/</code>、<code>common/s3_util.py</code>；DB Oracle = SAMPLE_DB（2026-11-12 SELECT実施）。<br>\n    参照元：構築仕様書 = 別紙3 構築仕様書；設計 = 別紙5 FN-002 機能設計書；docx = 新FRESCOデータ受け渡し方法案20260804.docx；Q&A = 要件管理表 xlsx（20260901）。",
+  "lang": "ja"
+}

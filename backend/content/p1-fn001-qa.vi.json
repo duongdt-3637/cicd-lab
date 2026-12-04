@@ -39,18 +39,22 @@
   ],
   "statuses": [
     {
+      "code": "OK",
       "name": "OK",
       "desc": "Đạt: output khớp với thiết kế / yêu cầu."
     },
     {
+      "code": "NG",
       "name": "NG",
       "desc": "Không đạt: output sai so với thiết kế, cần sửa code."
     },
     {
+      "code": "Pending",
       "name": "Pending",
       "desc": "Chờ JAFIC chốt: spec chưa rõ hoặc còn mâu thuẫn. Nội dung cần chốt ghi ở cột Memo."
     },
     {
+      "code": "TODO",
       "name": "Chưa kiểm tra",
       "desc": "Chưa xác nhận được: cần chạy trên stg / AWS hoặc đối chiếu DB."
     }
@@ -101,7 +105,7 @@
       "check": "Lỗi khi chạy `tesac.c`",
       "expected": "Báo lỗi, ghi log",
       "actual": "Code raise lỗi kèm stderr của binary",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §11",
       "memo": "Test với dữ liệu làm tesac.c lỗi",
       "where": [
@@ -115,7 +119,7 @@
       "check": "Log thao tác",
       "expected": "Log FISID, 基本ID, tên file, mail đã gửi",
       "actual": "Có `tesac_run`, `tesac_built`, `mail_start`, `mail_done`",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §11",
       "memo": "Xác nhận trên CloudWatch",
       "where": [
@@ -427,7 +431,7 @@
       "check": "Lưu S3",
       "expected": "Input + TESAC lưu vào `Tesac/`",
       "actual": "Code lưu vào `Tesac/`; nếu chỉ TESAC thì lưu thêm `FRAROMS/JustTesac/{năm}/`",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §3, 構築仕様書 §12",
       "memo": "Xác nhận trên S3 stg",
       "where": [
@@ -441,7 +445,7 @@
       "check": "Truy cập SFTP",
       "expected": "User FRAROMS tải được file TESAC qua SFTP",
       "actual": "Code không quản lý",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §3",
       "memo": "Kiểm tra Transfer Family",
       "where": [
@@ -454,12 +458,12 @@
       "check": "Số mail",
       "expected": "1 mail cho mỗi 基本ID",
       "actual": "Code gửi 1 mail cho mỗi TESAC file",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §3",
       "memo": "Đúng theo code; xác nhận trong hộp thư test",
       "where": [
         "Source code",
-        "Hộp thư test"
+        "Test mailbox"
       ]
     },
     {
@@ -468,12 +472,12 @@
       "check": "Tiêu đề mail",
       "expected": "Tên TESAC file bỏ đuôi (vd `tesac_30234_2_20260903122322`)",
       "actual": "Code dùng `os.path.splitext(output_name)[0]`",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §3",
       "memo": "Đúng theo code; xác nhận trong hộp thư test",
       "where": [
         "Source code",
-        "Hộp thư test"
+        "Test mailbox"
       ]
     },
     {
@@ -508,7 +512,7 @@
       "check": "Không gửi nhầm tới 気象庁",
       "expected": "Khi phát triển chỉ gửi `monitor@example.com`; không gửi `agency@example.com` khi chưa có chỉ thị JAFIC",
       "actual": "Phụ thuộc giá trị `TESAC_MAIL_TO` trên Lambda",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §3",
       "memo": "Quan trọng: kiểm tra biến môi trường Lambda stg và prd trước khi test",
       "where": [
@@ -559,7 +563,7 @@
       "check": "Chạy lại cùng FISID",
       "expected": "Thiết kế FN-001 không quy định",
       "actual": "Code không chuyển TESAC file cũ trong `Tesac/`, và gửi lại mail",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "–",
       "memo": "Hỏi JAFIC: chạy lại có gửi lại mail cho 気象庁 không",
       "where": [
@@ -568,5 +572,6 @@
       ]
     }
   ],
-  "footerHtml": "Status: <b>OK</b> đạt · <b>NG</b> không đạt · <b>Pending</b> chờ JAFIC chốt (nội dung cần chốt ghi ở Memo) · <b>Chưa kiểm tra</b> cần chạy trên stg / AWS để xác nhận.<br>Kiểm tra trên: Input 12910-1/2 = <code>input_12910_{1,2}_20261110134336.txt</code>, TESAC 12910-1/10 = <code>tesac_12910_{1,10}_20261110134336.txt</code>, Input 105248-1 = <code>input_105248_1_20261125134453.txt</code>, CSV 12910 = <code>fraroms_12910_20261110134336.csv</code> (Phase01/OutputFile); Source code = <code>backend/api/common/native.py</code>, <code>common/s3_util.py</code>, <code>common/mail_util.py</code>.<br>\n    Nguồn: 設計 = 別紙4 FN-001 機能設計書; 構築仕様書 = 別紙3 構築仕様書."
+  "footerHtml": "Status: <b>OK</b> đạt · <b>NG</b> không đạt · <b>Pending</b> chờ JAFIC chốt (nội dung cần chốt ghi ở Memo) · <b>Chưa kiểm tra</b> cần chạy trên stg / AWS để xác nhận.<br>Kiểm tra trên: Input 12910-1/2 = <code>input_12910_{1,2}_20261110134336.txt</code>, TESAC 12910-1/10 = <code>tesac_12910_{1,10}_20261110134336.txt</code>, Input 105248-1 = <code>input_105248_1_20261125134453.txt</code>, CSV 12910 = <code>fraroms_12910_20261110134336.csv</code> (Phase01/OutputFile); Source code = <code>backend/api/common/native.py</code>, <code>common/s3_util.py</code>, <code>common/mail_util.py</code>.<br>\n    Nguồn: 設計 = 別紙4 FN-001 機能設計書; 構築仕様書 = 別紙3 構築仕様書.",
+  "lang": "vi"
 }

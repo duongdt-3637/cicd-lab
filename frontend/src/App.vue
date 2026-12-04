@@ -1,52 +1,153 @@
 <script setup>
-// QA Board – 1 màn hình: chọn Phase → chọn tab → hiển thị nội dung tab.
-// Toàn bộ nội dung lấy 1 lần từ GET /api/docs. Tab đang mở lưu trên URL (?tab=<docId>) để gửi link thẳng.
+// QA Board – 1 màn hình: chọn ngôn ngữ / Phase / tab → hiển thị nội dung tab.
+// Nội dung lấy từ GET /api/docs?lang=. Ngôn ngữ + tab lưu trên URL (?lang=ja&tab=<docId>) để gửi link thẳng.
+// Chế độ export: file HTML tự chứa dữ liệu (window.__QA_EXPORT__) → không gọi API, chỉ có 1 Phase.
 import { computed, onMounted, ref } from 'vue'
 import QaTableView from './components/QaTableView.vue'
+import { LANGS, t } from './i18n.js'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
+const EXPORTED = window.__QA_EXPORT__ // chỉ có trong file HTML đã export
 
+const lang = ref('vi')
 const phases = ref([])
 const docs = ref({})
 const error = ref('')
 const currentTab = ref('')
+const exporting = ref(false)
 const lastTabOfPhase = {} // bấm lại Phase thì quay về tab mở lần cuối của Phase đó
 
+const tr = (key, ...args) => t(lang.value, key, ...args)
 const currentPhase = computed(() => phases.value.find((p) => p.tabs.some((t) => t.docId === currentTab.value)))
 const currentDoc = computed(() => docs.value[currentTab.value])
+// Bản tiếng Nhật dùng để báo cáo khách hàng → không có cột Review, có nút export
+const isJa = computed(() => lang.value === 'ja')
+
+function updateUrl() {
+  if (EXPORTED) return // file export mở bằng file:// → không đổi URL
+  history.replaceState(null, '', `?lang=${lang.value}&tab=${encodeURIComponent(currentTab.value)}`)
+}
 
 function openTab(docId) {
   currentTab.value = docId
   lastTabOfPhase[currentPhase.value.id] = docId
-  history.replaceState(null, '', `?tab=${encodeURIComponent(docId)}`)
+  updateUrl()
 }
 
 function openPhase(phase) {
   openTab(lastTabOfPhase[phase.id] || phase.tabs[0].docId)
 }
 
-onMounted(async () => {
+function applyData(data, wantedTab) {
+  lang.value = data.lang
+  phases.value = data.phases
+  docs.value = data.docs
+  openTab(data.docs[wantedTab] ? wantedTab : data.phases[0].tabs[0].docId)
+}
+
+async function loadLang(code, wantedTab) {
+  error.value = ''
   try {
-    const res = await fetch(`${API_BASE_URL}docs`)
+    const res = await fetch(`${API_BASE_URL}docs?lang=${code}`)
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const data = await res.json()
-    phases.value = data.phases
-    docs.value = data.docs
-    const fromUrl = new URLSearchParams(location.search).get('tab')
-    openTab(data.docs[fromUrl] ? fromUrl : data.phases[0].tabs[0].docId)
+    applyData(await res.json(), wantedTab)
   } catch (err) {
-    error.value = `Không tải được nội dung (${err.message}). Tải lại trang để thử lại.`
+    error.value = t(code, 'loadError', err.message)
   }
+}
+
+function switchLang(code) {
+  if (code !== lang.value) loadLang(code, currentTab.value)
+}
+
+// ---------- Export: 1 Phase → 1 file HTML mở offline được (có bộ lọc) ----------
+// Lấy chính file JS + CSS của bản build đang chạy, nhúng cùng dữ liệu của Phase vào 1 file.
+async function exportPhase() {
+  if (import.meta.env.DEV) {
+    alert(tr('exportDevOnly'))
+    return
+  }
+  exporting.value = true
+  try {
+    const phase = currentPhase.value
+    const data = {
+      lang: lang.value,
+      phases: [phase],
+      docs: Object.fromEntries(phase.tabs.map((tab) => [tab.docId, docs.value[tab.docId]])),
+    }
+    const jsUrl = document.querySelector('script[type="module"][src]').src
+    const cssUrl = document.querySelector('link[rel="stylesheet"][href*="/assets/"]').href
+    const [js, css] = await Promise.all([jsUrl, cssUrl].map((u) => fetch(u).then((r) => r.text())))
+    const fonts = document.querySelector('link[href*="fonts.googleapis.com/css"]')?.outerHTML ?? ''
+    // "<" trong dữ liệu / JS → escape để không vô tình đóng thẻ <script>
+    const json = JSON.stringify(data).replace(/</g, '\\u003c')
+    const title = `QA ${phase.label} ${phase.name}`
+    // Viết tách '</' + 'script>' vì Vue sẽ hiểu nhầm chuỗi đó là thẻ đóng của khối <script setup>
+    const END = '</' + 'script>'
+    const html = `<!doctype html>
+<html lang="${lang.value}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${title}</title>
+${fonts}
+<style>${css}</style>
+<script>window.__QA_EXPORT__ = ${json}${END}
+</head>
+<body>
+<div id="app"></div>
+<script type="module">${js.replace(/<\/script/gi, '<\\/script')}${END}
+</body>
+</html>
+`
+    const date = new Date().toISOString().slice(0, 10).replace(/-/g, '')
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }))
+    a.download = `QA_${phase.label}_${lang.value}_${date}.html`
+    a.click()
+    URL.revokeObjectURL(a.href)
+  } catch (err) {
+    alert(tr('exportError', err.message))
+  } finally {
+    exporting.value = false
+  }
+}
+
+onMounted(() => {
+  if (EXPORTED) {
+    applyData(EXPORTED, '')
+    return
+  }
+  const params = new URLSearchParams(location.search)
+  const wanted = LANGS.some((l) => l.code === params.get('lang')) ? params.get('lang') : 'vi'
+  loadLang(wanted, params.get('tab'))
 })
 </script>
 
 <template>
   <div class="wrap">
     <p v-if="error" class="error" role="alert">{{ error }}</p>
-    <p v-else-if="!currentDoc" class="loading">Đang tải…</p>
+    <p v-else-if="!currentDoc" class="loading">{{ tr('loading') }}</p>
 
     <template v-else>
-      <nav class="phase-nav" aria-label="Phase">
+      <div v-if="!EXPORTED" class="toolbar">
+        <div class="lang-switch" role="group" :aria-label="tr('langSwitch')">
+          <button
+            v-for="l in LANGS"
+            :key="l.code"
+            type="button"
+            :aria-pressed="l.code === lang"
+            @click="switchLang(l.code)"
+          >
+            {{ l.label }}
+          </button>
+        </div>
+        <button v-if="isJa" type="button" class="export" :disabled="exporting" @click="exportPhase">
+          {{ tr('exportHtml') }}（{{ currentPhase.label }}）
+        </button>
+      </div>
+
+      <nav class="phase-nav" :aria-label="tr('phaseNav')">
         <button
           v-for="p in phases"
           :key="p.id"
@@ -58,20 +159,20 @@ onMounted(async () => {
         </button>
       </nav>
 
-      <nav class="tabs" role="tablist" aria-label="Nội dung của Phase">
+      <nav class="tabs" role="tablist" :aria-label="tr('tabNav')">
         <button
-          v-for="t in currentPhase.tabs"
-          :key="t.docId"
+          v-for="tab in currentPhase.tabs"
+          :key="tab.docId"
           type="button"
           role="tab"
-          :aria-selected="t.docId === currentTab"
-          @click="openTab(t.docId)"
+          :aria-selected="tab.docId === currentTab"
+          @click="openTab(tab.docId)"
         >
-          <b v-if="t.code">{{ t.code }}</b>{{ t.label }}
+          <b v-if="tab.code">{{ tab.code }}</b>{{ tab.label }}
         </button>
       </nav>
 
-      <QaTableView v-if="currentDoc.type === 'qa'" :doc="currentDoc" />
+      <QaTableView v-if="currentDoc.type === 'qa'" :doc="currentDoc" :lang="lang" :show-review="!isJa" />
       <!-- type "html": html lấy từ JSON trong git (không phải do người dùng nhập) -->
       <section v-else class="auth" v-html="currentDoc.html"></section>
     </template>
@@ -186,6 +287,7 @@ select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px s
 /* Bảng QA */
 .table-box { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 table { border-collapse: collapse; width: 100%; min-width: 1680px; }
+table.no-review { min-width: 1260px; }
 th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
 thead th {
   position: sticky; top: 0; background: var(--surface); z-index: 1;
@@ -226,16 +328,26 @@ input:disabled, textarea:disabled { opacity: .55; cursor: not-allowed; }
 .s-OK { color: var(--ok); background: var(--ok-bg); }
 .s-NG { color: var(--ng); background: var(--ng-bg); }
 .s-Pending { color: var(--pend); background: var(--pend-bg); }
-.s-todo { color: var(--todo); background: var(--todo-bg); }
+.s-TODO { color: var(--todo); background: var(--todo-bg); }
 .dot.s-OK { background: var(--ok); }
 .dot.s-NG { background: var(--ng); }
 .dot.s-Pending { background: var(--pend); }
-.dot.s-todo { background: var(--todo); }
+.dot.s-TODO { background: var(--todo); }
 tr.row-NG td.no { box-shadow: inset 3px 0 0 var(--ng); }
 tr.row-Pending td.no { box-shadow: inset 3px 0 0 var(--pend); }
 .r-ADMIN { color: var(--ng); background: var(--ng-bg); }
 .r-USER { color: var(--accent); background: var(--accent-soft); }
 .r-Public { color: var(--todo); background: var(--todo-bg); }
+
+/* Thanh công cụ: chuyển ngôn ngữ + export */
+.toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: -8px; }
+.lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.lang-switch button { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 5px 12px; cursor: pointer; }
+.lang-switch button + button { border-left: 1px solid var(--line); }
+.lang-switch button[aria-pressed="true"] { color: var(--fg); font-weight: 600; background: var(--accent-soft); }
+.export { font: inherit; font-size: 13px; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+.export:disabled { opacity: .6; cursor: wait; }
+@media (prefers-color-scheme: dark) { .export { color: var(--bg); } }
 
 /* Điều hướng 2 tầng: chọn Phase, rồi chọn tab trong Phase */
 .phase-nav { display: flex; flex-wrap: wrap; gap: 10px; }

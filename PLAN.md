@@ -99,6 +99,17 @@ Ký hiệu: `[ ]` chưa làm · `[x]` xong · 👤 bạn làm · 🤖 Claude là
 - [x] 🤖 Kiểm tra local: black / isort / flake8, pytest, `npm run build`, gọi thử API bằng `sam local`
 - [ ] 👤 Chạy local xem màn hình → commit + push `main` (webhook CodeBuild deploy stg) → mở SiteUrl → gửi link cho leader
 
+### Sprint 1.5 – Tiếng Nhật + Export HTML (làm trước Sprint 2)
+> Mục đích: leader báo cáo khách hàng bằng tiếng Nhật, không phải nhờ Claude tạo lại tài liệu mỗi lần.
+> Cách dịch: Ⓐ Claude dịch trước → lưu `*.ja.json` trong git (theo `glossary.md`), test bắt lệch vi / ja.
+> Đã chốt: dịch **cả 3 tab** · ở chế độ 日本語 **ẩn cột Review** (màn hình + export) · nút Export **chỉ hiện ở 日本語** · export **theo từng Phase** (Phase01, Phase02 → 2 file) · file export **có bộ lọc / tìm kiếm**.
+> Cách export: lấy chính bản build của app (JS + CSS) nhúng vào 1 file HTML cùng dữ liệu của Phase → mở offline vẫn lọc được. Không thêm thư viện / cấu hình build. Chỉ chạy trên bản build (`npm run build` + `npm run preview`, hoặc stg), không chạy ở `npm run dev`.
+- [x] 🤖 Nội dung: `tabs` + 3 tab → `*.vi.json` / `*.ja.json`, `glossary.md`; Status đổi sang mã `OK` / `NG` / `Pending` / `TODO` (nhãn theo ngôn ngữ)
+- [x] 🤖 BE: `GET /api/docs?lang=vi|ja` + test (vi / ja khớp NO, Status, Kiểm tra trên)
+- [x] 🤖 FE: nút VI / 日本語 (`?lang=ja`), từ điển chữ giao diện `src/i18n.js`, ẩn cột Review khi `ja`, nút Export theo Phase
+- [x] 🤖 Kiểm tra local: lint, pytest, build, mở file export offline thử lọc
+- [ ] 👤 Xem local → commit + push → leader thử chuyển 日本語 và export
+
 ### Sprint 2 – Lưu review (DynamoDB)
 - [ ] 2.1 🤖 `template.yaml`: bảng `Reviews` (PK `docId`, SK `rowNo`, on-demand) + quyền cho Lambda
 - [ ] 2.2 🤖 API `GET /api/docs/{docId}/reviews`, `PUT /api/docs/{docId}/reviews/{rowNo}` (`version` → 409 khi bị ghi đè)

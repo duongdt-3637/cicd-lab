@@ -39,18 +39,22 @@
   ],
   "statuses": [
     {
+      "code": "OK",
       "name": "OK",
       "desc": "Đạt: output khớp với thiết kế / yêu cầu."
     },
     {
+      "code": "NG",
       "name": "NG",
       "desc": "Không đạt: output sai so với thiết kế, cần sửa code."
     },
     {
+      "code": "Pending",
       "name": "Pending",
       "desc": "Chờ JAFIC chốt: spec chưa rõ hoặc còn mâu thuẫn. Nội dung cần chốt ghi ở cột Memo."
     },
     {
+      "code": "TODO",
       "name": "Chưa kiểm tra",
       "desc": "Chưa xác nhận được: cần chạy trên stg / AWS hoặc đối chiếu DB."
     }
@@ -101,7 +105,7 @@
       "check": "Thiếu FISID / FISID không có dữ liệu",
       "expected": "Báo lỗi, ghi log",
       "actual": "Thiếu FISID → 400. FISID không có dữ liệu: chưa test",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §11",
       "memo": "Test với FISID không tồn tại trên stg",
       "where": [
@@ -115,7 +119,7 @@
       "check": "Gọi từ AWS Console",
       "expected": "Chạy được từ tab Test, có manual hướng dẫn",
       "actual": "README có ví dụ event. Manual chính thức chưa có",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §10",
       "memo": "Xác nhận manual có phải deliverable không",
       "where": [
@@ -260,7 +264,7 @@
       "check": "Giá trị N",
       "expected": "= số 基本ID trong file (128104: 6)",
       "actual": "Không kiểm tra được do thiếu dòng 1",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "docx",
       "memo": "Kiểm tra lại sau khi sửa 3-1",
       "where": [
@@ -320,7 +324,7 @@
       "check": "Time(UTC) giá trị",
       "expected": "観測開始年月日 + 観測開始時間 (JST) − 9h",
       "actual": "Code có trừ 9h. Chưa đối chiếu giá trị với DB",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §3.4",
       "memo": "So 観測開始年月日/時間 của 128104 với file",
       "where": [
@@ -335,7 +339,7 @@
       "check": "Giờ JST < 09:00",
       "expected": "Lùi về ngày hôm trước (vd 20260708 0530 → 20260707T20:30:00)",
       "actual": "128104 profile 1 ra `2024-09-02T23:07:00` → nếu DB là 2024-09-03 08:07 JST thì đúng",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §3.4",
       "memo": "Xác nhận bằng DB (128104 là case phù hợp)",
       "where": [
@@ -349,7 +353,7 @@
       "check": "Latitude",
       "expected": "`DD.ddddd,N/S`; DD + MM/60 + SS/3600, 5 chữ số (vd 34.3535 → 34.59306)",
       "actual": "Format đúng (`39.18333,N`). Giá trị chưa đối chiếu DB",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §3.4",
       "memo": "Đối chiếu 開始測点位置＿緯度",
       "where": [
@@ -363,7 +367,7 @@
       "check": "Longitude",
       "expected": "`DDD.ddddd,E/W`, cách đổi như Latitude",
       "actual": "Format đúng (`139.36667,E`). Giá trị chưa đối chiếu DB",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §3.4",
       "memo": "Đối chiếu 開始測点位置＿経度",
       "where": [
@@ -701,7 +705,7 @@
       "check": "Giá trị mẫu",
       "expected": "Time, Lat/Lon, vài dòng đầu/cuối khớp DB / sample xlsx",
       "actual": "128104: Salinity mẫu khớp. Time, Lat/Lon chưa so",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "別紙3 サンプルデータ",
       "memo": "Gộp kiểm tra cùng 4-3 ~ 4-6",
       "where": [
@@ -715,7 +719,7 @@
       "check": "TESAC + FRAROMS",
       "expected": "`FRAROMS/hasTesacFRAROMS/{năm}/`",
       "actual": "Đúng theo code",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §12",
       "memo": "Xác nhận trên S3 stg",
       "where": [
@@ -729,7 +733,7 @@
       "check": "Chỉ FRAROMS",
       "expected": "`FRAROMS/JustFRAROMS/{năm}/`",
       "actual": "Đúng theo code",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §12",
       "memo": "Xác nhận trên S3 stg",
       "where": [
@@ -743,7 +747,7 @@
       "check": "Năm của thư mục",
       "expected": "Năm của ngày quan trắc đầu tiên trong FISID",
       "actual": "Code lấy năm UTC của profile đầu theo 基本ID",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §12",
       "memo": "Test: 基本ID nhỏ nhất không phải ngày sớm nhất; quan trắc 1/1 trước 09:00 JST",
       "where": [
@@ -757,7 +761,7 @@
       "check": "Phạm vi năm",
       "expected": "Thư mục 2026–2031",
       "actual": "Tạo theo năm động, không giới hạn. 128104 (2024) sẽ vào thư mục 2024",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §12",
       "memo": "Xác nhận dữ liệu cũ (2024) được đặt ở đâu",
       "where": [
@@ -771,7 +775,7 @@
       "check": "Content-Type",
       "expected": "`text/csv`",
       "actual": "`text/csv` theo code",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "–",
       "memo": "Xác nhận metadata object trên S3",
       "where": [
@@ -785,7 +789,7 @@
       "check": "Truy cập SFTP",
       "expected": "User FRAROMS kết nối SFTP, tải được file, xem được thời gian cập nhật",
       "actual": "Code không quản lý",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §12, Q&A No.7/20",
       "memo": "Kiểm tra Transfer Family trên AWS",
       "where": [
@@ -798,7 +802,7 @@
       "check": "Chạy lại cùng FISID",
       "expected": "File cũ chuyển sang `FRAROMS/LogicalDelition/`, thêm file mới",
       "actual": "Code copy + delete sang `LogicalDelition`",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §4, Q&A No.21",
       "memo": "",
       "where": [
@@ -812,7 +816,7 @@
       "check": "Ghi log",
       "expected": "Log tên file cũ, từ đâu, đến đâu",
       "actual": "Có log `archive` + 「既存ファイル…を移動しました」",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §4",
       "memo": "",
       "where": [
@@ -826,7 +830,7 @@
       "check": "Chạy lại với flag khác",
       "expected": "File cũ ở thư mục kia (Just ↔ hasTesac) cũng bị xóa logic",
       "actual": "Đã đọc code: chỉ tìm trong `<thư mục của lần chạy>/<năm của CSV mới>/` → CSV cũ ở thư mục kia bị sót, FRA thấy 2 CSV",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §4",
       "memo": "Nghi lỗi, ưu tiên test. Hình minh họa + bước tái hiện: tab **8-3 Bug chạy lại**",
       "where": [
@@ -840,7 +844,7 @@
       "check": "Năm thay đổi khi sửa dữ liệu",
       "expected": "File ở năm cũ cũng bị xóa logic",
       "actual": "Code chỉ archive theo năm của file mới → nghi còn sót file",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "設計 §4",
       "memo": "Nghi lỗi, ưu tiên test",
       "where": [
@@ -854,7 +858,7 @@
       "check": "FISID trùng tiền tố",
       "expected": "Chạy `1306` không ảnh hưởng file `130609`",
       "actual": "So khớp `_{FISID}_` / `_{FISID}.`",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "–",
       "memo": "",
       "where": [
@@ -868,7 +872,7 @@
       "check": "Log thao tác",
       "expected": "CloudWatch có start/end, `userId`, FISID, tên file",
       "actual": "Có `log_deliver` (start, query, csv_built, s3_put, end)",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §11",
       "memo": "Xác nhận trên CloudWatch",
       "where": [
@@ -882,7 +886,7 @@
       "check": "Log lỗi",
       "expected": "Exception ghi rõ nội dung",
       "actual": "Có `s3_put_failed`, `archive_failed`. Lỗi DB chưa test",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §11",
       "memo": "",
       "where": [
@@ -896,7 +900,7 @@
       "check": "Monitoring",
       "expected": "Có alarm cho Lambda trên CloudWatch",
       "actual": "Không có trong IaC",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §11",
       "memo": "Kiểm tra trên AWS",
       "where": [
@@ -909,7 +913,7 @@
       "check": "Quyền IAM",
       "expected": "Chỉ user được chỉ định mới invoke được Lambda",
       "actual": "–",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "構築仕様書 §13",
       "memo": "Kiểm tra trên AWS",
       "where": [
@@ -922,7 +926,7 @@
       "check": "Thời gian chạy",
       "expected": "FISID lớn nhất xong trong Timeout (60 giây)",
       "actual": "–",
-      "status": "Chưa kiểm tra",
+      "status": "TODO",
       "source": "–",
       "memo": "",
       "where": [
@@ -931,5 +935,6 @@
       ]
     }
   ],
-  "footerHtml": "Status: <b>OK</b> đạt · <b>NG</b> không đạt · <b>Pending</b> chờ JAFIC chốt (nội dung cần chốt ghi ở Memo) · <b>Chưa kiểm tra</b> cần chạy trên stg / AWS để xác nhận.<br>Kiểm tra trên: CSV 130609 = <code>fraroms_130609_20261104140346.csv</code>, CSV 12910 = <code>fraroms_12910_20261110134336.csv</code>, CSV 128104 = <code>fraroms_128104_20261112102510.csv</code> (Phase01/OutputFile); Source code = <code>backend/api/common/</code>, <code>common/s3_util.py</code>; DB Oracle = SAMPLE_DB (SELECT 2026-11-12).<br>\n    Nguồn: 構築仕様書 = 別紙3 構築仕様書; 設計 = 別紙5 FN-002 機能設計書; docx = 新FRESCOデータ受け渡し方法案20260804.docx; Q&A = 要件管理表 xlsx (20260901)."
+  "footerHtml": "Status: <b>OK</b> đạt · <b>NG</b> không đạt · <b>Pending</b> chờ JAFIC chốt (nội dung cần chốt ghi ở Memo) · <b>Chưa kiểm tra</b> cần chạy trên stg / AWS để xác nhận.<br>Kiểm tra trên: CSV 130609 = <code>fraroms_130609_20261104140346.csv</code>, CSV 12910 = <code>fraroms_12910_20261110134336.csv</code>, CSV 128104 = <code>fraroms_128104_20261112102510.csv</code> (Phase01/OutputFile); Source code = <code>backend/api/common/</code>, <code>common/s3_util.py</code>; DB Oracle = SAMPLE_DB (SELECT 2026-11-12).<br>\n    Nguồn: 構築仕様書 = 別紙3 構築仕様書; 設計 = 別紙5 FN-002 機能設計書; docx = 新FRESCOデータ受け渡し方法案20260804.docx; Q&A = 要件管理表 xlsx (20260901).",
+  "lang": "vi"
 }
