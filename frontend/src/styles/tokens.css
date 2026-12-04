@@ -1,0 +1,44 @@
+/* Biến màu + font (lấy từ mockup). Đổi màu ở đây → toàn app đổi theo. Dark mode tự đổi theo hệ thống. */
+:root {
+  --bg: #f5f7f9;
+  --surface: #ffffff;
+  --fg: #16212b;
+  --muted: #5b6b78;
+  --line: #dde3e9;
+  --accent: #0b5f7a;
+  --accent-soft: #e2f0f4;
+  --ok: #1d7a45;
+  --ok-bg: #e3f4ea;
+  --ng: #b42318;
+  --ng-bg: #fdeceb;
+  --pend: #9a5b00;
+  --pend-bg: #fdf2dc;
+  --todo: #56636e;
+  --todo-bg: #eceff2;
+  --code-bg: #eef2f5;
+  --font-body: 'Be Vietnam Pro', 'Noto Sans JP', system-ui, sans-serif;
+  --font-jp: 'Noto Sans JP', 'Be Vietnam Pro', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f161c;
+    --surface: #172129;
+    --fg: #e3eaf0;
+    --muted: #93a3b0;
+    --line: #2a3742;
+    --accent: #5cc0dc;
+    --accent-soft: #163441;
+    --ok: #6fd39a;
+    --ok-bg: #173527;
+    --ng: #ff8f84;
+    --ng-bg: #3e1d1b;
+    --pend: #f2c063;
+    --pend-bg: #3b2c12;
+    --todo: #b3bfc9;
+    --todo-bg: #26313a;
+    --code-bg: #212d36;
+    color-scheme: dark;
+  }
+}

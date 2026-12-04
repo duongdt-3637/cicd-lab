@@ -110,6 +110,12 @@ Ký hiệu: `[ ]` chưa làm · `[x]` xong · 👤 bạn làm · 🤖 Claude là
 - [x] 🤖 Kiểm tra local: lint, pytest, build, mở file export offline thử lọc
 - [ ] 👤 Xem local → commit + push → leader thử chuyển 日本語 và export
 
+### Refactor FE – tách component (trước Sprint 2, giao diện / hành vi giữ nguyên)
+> `services/` gọi backend · `composables/` logic (useDocs, useTabNav, useQaFilters) · `utils/` (format, exportHtml) · `styles/` (tokens, base)
+> `components/layout/` (AppToolbar, PhaseNav, TabNav) · `components/qa/` (QaTableView, InfoTable, StatusSummary, QaFilterBar, QaTable) · `components/api/` (ApiListView) · `components/common/` (StatusPill, WhereTag)
+- [x] 🤖 Tách code + kiểm tra local (build, chụp màn hình vi / ja / API List, bấm export thật + lọc trên file export)
+- [ ] 👤 Xem local → commit + push
+
 ### Sprint 2 – Lưu review (DynamoDB)
 - [ ] 2.1 🤖 `template.yaml`: bảng `Reviews` (PK `docId`, SK `rowNo`, on-demand) + quyền cho Lambda
 - [ ] 2.2 🤖 API `GET /api/docs/{docId}/reviews`, `PUT /api/docs/{docId}/reviews/{rowNo}` (`version` → 409 khi bị ghi đè)
