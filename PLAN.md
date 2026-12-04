@@ -78,9 +78,43 @@ Ký hiệu: `[ ]` chưa làm · `[x]` xong · 👤 bạn làm · 🤖 Claude là
 - [x] 👤 Tạo GitHub connection (CodeConnections) – `cicd-lab-github`
 - [x] 👤 Tạo project CodeBuild `cicd-lab-stg` (image `standard:7.0`, `ENV=stg`) + service role `cicd-lab-codebuild-role`
 - [x] 👤 Bật webhook PUSH `main` → push thử → xem log CloudWatch
-- [ ] 👤 EventBridge rule (schedule) → StartBuild
+- [x] 👤 EventBridge Scheduler (schedule) → StartBuild – `cicd-lab-stg-schedule`
+  - Input dùng tên field theo API CodeBuild (camelCase): `{"projectName":"cicd-lab-stg"}`; gõ JSON bằng ký tự nửa góc (tắt IME)
 - [ ] 👤 (Tuỳ chọn – bỏ nếu thiếu giờ) EventBridge rule S3 Object Created → StartBuild
 - [ ] 👤 Tắt webhook + rule trước khi sang Phase 5
+
+## Phase 4.5 – App "QA Board" (chia sprint) – làm trước Phase 5–6
+> Mục đích: chỗ để bạn + leader cùng xem / review QA, thay cho export HTML → Slack. Đồng thời là app thật để học AWS / CI/CD.
+> Dùng lại stack hiện có (`template.yaml`, `deploy.sh`, CodeBuild) – **chỉ dùng dữ liệu đã che** (`mockup/` gốc nằm trong `.gitignore`, repo public).
+> Phương án: Ⓑ Vue SPA + API, nội dung QA là JSON trong git.
+
+### Sprint 1 – Xem được (read-only, không DB, không login) – mục tiêu: share leader **hôm nay**
+> Nội dung đã có sẵn: `backend/content/*.json` (đã che: tên Lambda, repo, commit hash, DB khách hàng). Không sửa `template.yaml` / `buildspec.yml` / `deploy.sh`.
+> Hiện chưa cần tab Bug: bỏ `BUG83`, `BUG310` khỏi `index.json`; **xoá** `BUG83.json`, `BUG310.json` (nội dung gốc vẫn còn trong `mockup/`).
+> Đổi tên nội dung: `index.json` → `tabs.json` · `FN-001.json` → `p1-fn001-qa.json` · `FN-002.json` → `p1-fn002-qa.json` · `AUTH.json` → `p2-api-list.json`
+> Bản đơn giản: **1 API** `GET /api/docs` trả về tất cả (tabs + nội dung, ~60 KB) → không cần sửa router / `lambda_function.py`. Chỉ 3 file mới + 2 file sửa:
+> - Mới: `backend/api/common/docs.py` · `backend/tests/test_docs.py` · `frontend/src/components/QaTableView.vue`
+> - Sửa: `backend/api_route.py` (thêm 1 dòng route) · `frontend/src/App.vue` (viết lại: gọi API, Phase / tab, tab API List bằng `v-html`, CSS)
+- [x] 🤖 Làm cả sprint 1 lượt: bỏ tab Bug + đổi tên nội dung + `GET /api/docs` + test + FE 1 màn hình (Phase / tab, bảng QA + bộ lọc, tab API List, cột Review khoá)
+- [x] 🤖 Kiểm tra local: black / isort / flake8, pytest, `npm run build`, gọi thử API bằng `sam local`
+- [ ] 👤 Chạy local xem màn hình → commit + push `main` (webhook CodeBuild deploy stg) → mở SiteUrl → gửi link cho leader
+
+### Sprint 2 – Lưu review (DynamoDB)
+- [ ] 2.1 🤖 `template.yaml`: bảng `Reviews` (PK `docId`, SK `rowNo`, on-demand) + quyền cho Lambda
+- [ ] 2.2 🤖 API `GET /api/docs/{docId}/reviews`, `PUT /api/docs/{docId}/reviews/{rowNo}` (`version` → 409 khi bị ghi đè)
+- [ ] 2.3 🤖 FE: bật checkbox + memo, thanh tiến độ review, poll 30s / khi quay lại tab
+- [ ] 2.4 👤 Deploy, thử 2 trình duyệt sửa cùng 1 dòng → thấy 409
+
+### Sprint 3 – Đăng nhập + bảo vệ nội dung
+- [ ] 3.1 🤖 Cognito User Pool (2 user, admin tạo) + `POST /api/auth/login`, `/api/auth/refresh` (giống dự án thật)
+- [ ] 3.2 🤖 Middleware kiểm tra token cho `/api/docs*`; ghi `updatedBy` từ token
+- [ ] 3.3 🤖 Chuyển nội dung sang S3 private (`content/`), CI `s3 sync` khi JSON đổi
+- [ ] 3.4 🤖 FE: màn login, tự refresh token
+- [ ] 3.5 👤 Tạo 2 user, deploy, leader đăng nhập thử
+
+### Sprint 4 (tuỳ chọn) – Hoàn thiện
+- [ ] 4.1 🤖 Quy trình cập nhật nội dung: Claude sửa JSON → push → CI deploy (ghi vào README)
+- [ ] 4.2 🤖 Validate JSON nội dung trong CI (schema) → JSON sai thì CI đỏ
 
 ## Phase 5 – Hướng ① CodePipeline + CodeBuild
 - [ ] 🤖 `cicd/pipeline/buildspec-build.yml` (test + `sam package` + `dist` làm artifact), `buildspec-deploy.yml` (deploy theo `ENV`)

@@ -20,3 +20,6 @@ dist/
 
 # Log cấu hình AWS cá nhân – chỉ giữ ở máy
 docs/aws-setup-log.md
+
+# Mockup chứa dữ liệu thật của dự án – KHÔNG commit (repo public)
+mockup/

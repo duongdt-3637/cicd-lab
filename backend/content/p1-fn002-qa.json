@@ -1,0 +1,935 @@
+{
+  "docId": "p1-fn002-qa",
+  "phase": "P1",
+  "type": "qa",
+  "title": "Bảng QA kiểm chứng FN-002",
+  "info": [
+    {
+      "label": "Chức năng",
+      "html": "FN-002 FRAROMS送信 (Phase01)"
+    },
+    {
+      "label": "Đối tượng test",
+      "html": "Lambda <code>sample-lambda-{stg/prd}</code>, luồng <code>is_fraroms</code>"
+    },
+    {
+      "label": "Môi trường",
+      "html": "stg"
+    },
+    {
+      "label": "Test data",
+      "html": "<ul>\n              <li><code>fraroms_130609_20261104140346.csv</code> (26 profile)</li>\n              <li><code>fraroms_12910_20261110134336.csv</code> (12 profile)</li>\n              <li><code>fraroms_128104_20261112102510.csv</code> (6 profile)</li>\n            </ul>"
+    },
+    {
+      "label": "Dữ liệu đối chiếu",
+      "html": "Oracle SAMPLE_DB, FISID 128104 (SELECT ngày 2026-11-12)"
+    },
+    {
+      "label": "Tài liệu tham chiếu",
+      "html": "別紙3 構築仕様書, 別紙5 FN-002 機能設計書, 新FRESCOデータ受け渡し方法案20260804.docx, 要件管理表 (20260901)"
+    },
+    {
+      "label": "Người test",
+      "html": ""
+    },
+    {
+      "label": "Ngày test / cập nhật",
+      "html": "2026-11-12"
+    }
+  ],
+  "statuses": [
+    {
+      "name": "OK",
+      "desc": "Đạt: output khớp với thiết kế / yêu cầu."
+    },
+    {
+      "name": "NG",
+      "desc": "Không đạt: output sai so với thiết kế, cần sửa code."
+    },
+    {
+      "name": "Pending",
+      "desc": "Chờ JAFIC chốt: spec chưa rõ hoặc còn mâu thuẫn. Nội dung cần chốt ghi ở cột Memo."
+    },
+    {
+      "name": "Chưa kiểm tra",
+      "desc": "Chưa xác nhận được: cần chạy trên stg / AWS hoặc đối chiếu DB."
+    }
+  ],
+  "rows": [
+    {
+      "no": "1-1",
+      "type": "Lambda & vận hành",
+      "check": "Event đầu vào",
+      "expected": "Nhận JSON `{FISID, userId, is_tesac, is_fraroms}`",
+      "actual": "Code xử lý đủ 4 key",
+      "status": "OK",
+      "source": "構築仕様書 §10",
+      "memo": "",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "1-2",
+      "type": "Lambda & vận hành",
+      "check": "`is_fraroms=false`",
+      "expected": "Không tạo CSV FRAROMS",
+      "actual": "Đúng theo code",
+      "status": "OK",
+      "source": "構築仕様書 §10",
+      "memo": "",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "1-3",
+      "type": "Lambda & vận hành",
+      "check": "Cả 2 flag `false`",
+      "expected": "Không xử lý, ghi log",
+      "actual": "Ghi log 「どちらも選択されていない」",
+      "status": "OK",
+      "source": "構築仕様書 §10",
+      "memo": "",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "1-4",
+      "type": "Lambda & vận hành",
+      "check": "Thiếu FISID / FISID không có dữ liệu",
+      "expected": "Báo lỗi, ghi log",
+      "actual": "Thiếu FISID → 400. FISID không có dữ liệu: chưa test",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §11",
+      "memo": "Test với FISID không tồn tại trên stg",
+      "where": [
+        "Source code",
+        "Lambda stg"
+      ]
+    },
+    {
+      "no": "1-5",
+      "type": "Lambda & vận hành",
+      "check": "Gọi từ AWS Console",
+      "expected": "Chạy được từ tab Test, có manual hướng dẫn",
+      "actual": "README có ví dụ event. Manual chính thức chưa có",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §10",
+      "memo": "Xác nhận manual có phải deliverable không",
+      "where": [
+        "AWS Console",
+        "README"
+      ]
+    },
+    {
+      "no": "1-6",
+      "type": "Lambda & vận hành",
+      "check": "Nguồn dữ liệu",
+      "expected": "Spec ghi 「MySQLのSAMPLEスキーマ」",
+      "actual": "Code đọc **Oracle** (`OracleDbUtil`)",
+      "status": "Pending",
+      "source": "構築仕様書 §6",
+      "memo": "Chốt với JAFIC: nguồn là Oracle hay MySQL (Q7)",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "2-1",
+      "type": "Định dạng file",
+      "check": "Đơn vị file",
+      "expected": "1 FISID = 1 file, chứa toàn bộ 基本ID",
+      "actual": "Cả 3 file mẫu: 1 FISID = 1 file",
+      "status": "OK",
+      "source": "設計 §3.5, Q&A No.10/29",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-2",
+      "type": "Định dạng file",
+      "check": "Tên file",
+      "expected": "`fraroms_{FISID}_{YYYYMMDDHHMMSS}.csv`",
+      "actual": "Đúng, vd `fraroms_128104_20261112102510.csv`",
+      "status": "OK",
+      "source": "設計 §3.6",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-3",
+      "type": "Định dạng file",
+      "check": "Múi giờ timestamp tên file",
+      "expected": "Chưa chốt JST hay UTC",
+      "actual": "JST",
+      "status": "Pending",
+      "source": "–",
+      "memo": "Chốt JST hay UTC (Q1)",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-4",
+      "type": "Định dạng file",
+      "check": "Ký tự",
+      "expected": "ASCII half-width, không BOM",
+      "actual": "130609, 12910: ASCII. 128104: 6 dòng non-ASCII (Station toàn giác), ghi UTF-8",
+      "status": "OK",
+      "source": "docx, Q&A No.9",
+      "memo": "Trường hợp toàn giác xem 2-5",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-5",
+      "type": "Định dạng file",
+      "check": "Encoding khi Station toàn giác",
+      "expected": "Q&A No.9 cho phép toàn giác; encoding chưa chốt",
+      "actual": "UTF-8. 128104: `Ｓ５…Ｓ１`, `Ｓ2.5` (trộn toàn/bán giác)",
+      "status": "Pending",
+      "source": "Q&A No.9",
+      "memo": "Chốt encoding (UTF-8?) và có chuyển toàn giác → bán giác không (Q2)",
+      "where": [
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-6",
+      "type": "Định dạng file",
+      "check": "Xuống dòng",
+      "expected": "LF, không CRLF",
+      "actual": "LF (0 CR) ở cả 3 file",
+      "status": "OK",
+      "source": "docx",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "2-7",
+      "type": "Định dạng file",
+      "check": "Phân cách",
+      "expected": "Dấu phẩy",
+      "actual": "Dấu phẩy",
+      "status": "OK",
+      "source": "docx",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "3-1",
+      "type": "Định dạng file",
+      "check": "Dòng 1",
+      "expected": "`NumberOfProfiles,N`",
+      "actual": "**Không có** ở cả 3 file, file bắt đầu bằng `Time(UTC)`",
+      "status": "NG",
+      "source": "docx, Q&A No.14",
+      "memo": "Sửa code thêm dòng đầu",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "3-2",
+      "type": "Định dạng file",
+      "check": "Giá trị N",
+      "expected": "= số 基本ID trong file (128104: 6)",
+      "actual": "Không kiểm tra được do thiếu dòng 1",
+      "status": "Chưa kiểm tra",
+      "source": "docx",
+      "memo": "Kiểm tra lại sau khi sửa 3-1",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "3-3",
+      "type": "Định dạng file",
+      "check": "Dấu cách sau dấu phẩy, dòng trống sau dòng 1",
+      "expected": "Ví dụ docx: `NumberOfProfiles, 103` + 1 dòng trống",
+      "actual": "–",
+      "status": "Pending",
+      "source": "docx, Q&A No.25",
+      "memo": "Chốt có dấu cách / dòng trống hay không (Q3)",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-1",
+      "type": "Nội dung CSV",
+      "check": "Thứ tự key",
+      "expected": "Time(UTC) → Latitude → Longitude → Institution → Ship → CallSign → Station → Instrument → NumberOfLevels",
+      "actual": "Đúng thứ tự",
+      "status": "OK",
+      "source": "設計 §3.4, docx",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-2",
+      "type": "Nội dung CSV",
+      "check": "Time(UTC) format",
+      "expected": "`YYYYMMDDTHH:MM:SS` (vd `20240902T23:07:00`)",
+      "actual": "`2024-09-02T23:07:00` (có dấu `-`)",
+      "status": "NG",
+      "source": "設計 §3.4, Q&A No.22",
+      "memo": "Sửa format trong `native.py` (`_utc_iso`)",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-3",
+      "type": "Nội dung CSV",
+      "check": "Time(UTC) giá trị",
+      "expected": "観測開始年月日 + 観測開始時間 (JST) − 9h",
+      "actual": "Code có trừ 9h. Chưa đối chiếu giá trị với DB",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §3.4",
+      "memo": "So 観測開始年月日/時間 của 128104 với file",
+      "where": [
+        "Source code",
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "4-4",
+      "type": "Nội dung CSV",
+      "check": "Giờ JST < 09:00",
+      "expected": "Lùi về ngày hôm trước (vd 20260708 0530 → 20260707T20:30:00)",
+      "actual": "128104 profile 1 ra `2024-09-02T23:07:00` → nếu DB là 2024-09-03 08:07 JST thì đúng",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §3.4",
+      "memo": "Xác nhận bằng DB (128104 là case phù hợp)",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "4-5",
+      "type": "Nội dung CSV",
+      "check": "Latitude",
+      "expected": "`DD.ddddd,N/S`; DD + MM/60 + SS/3600, 5 chữ số (vd 34.3535 → 34.59306)",
+      "actual": "Format đúng (`39.18333,N`). Giá trị chưa đối chiếu DB",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §3.4",
+      "memo": "Đối chiếu 開始測点位置＿緯度",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "4-6",
+      "type": "Nội dung CSV",
+      "check": "Longitude",
+      "expected": "`DDD.ddddd,E/W`, cách đổi như Latitude",
+      "actual": "Format đúng (`139.36667,E`). Giá trị chưa đối chiếu DB",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §3.4",
+      "memo": "Đối chiếu 開始測点位置＿経度",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "4-7",
+      "type": "Nội dung CSV",
+      "check": "Institution",
+      "expected": "Tên viết tắt / tiếng Anh từ master DT-002 (vd `tks`)",
+      "actual": "Mã số: `410101` (130609), `170100` (128104)",
+      "status": "NG",
+      "source": "設計 §3.4, Q&A No.18",
+      "memo": "DT-002 chưa có nội dung / nơi lưu (Q5)",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-8",
+      "type": "Nội dung CSV",
+      "check": "Ship",
+      "expected": "Tên tàu từ master DT-002",
+      "actual": "Mã số: `4111`, `1711`",
+      "status": "NG",
+      "source": "設計 §3.4",
+      "memo": "Như 4-7",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-9",
+      "type": "Nội dung CSV",
+      "check": "CallSign",
+      "expected": "Call sign từ master DT-002",
+      "actual": "Mã số, trùng Ship (`1711`)",
+      "status": "NG",
+      "source": "設計 §3.4",
+      "memo": "Như 4-7",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-10",
+      "type": "Nội dung CSV",
+      "check": "Station",
+      "expected": "= 測点観測＿基本.観測点番号",
+      "actual": "`EH0` (130609); `Ｓ５`, `Ｓ2.5` (128104) giữ nguyên DB",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "Toàn giác xem 2-5",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-11",
+      "type": "Nội dung CSV",
+      "check": "Instrument",
+      "expected": "= 測点観測＿項目.測器名",
+      "actual": "`RINKO-Profiler`, `ASTD152`",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-12",
+      "type": "Nội dung CSV",
+      "check": "NumberOfLevels",
+      "expected": "= số dòng dữ liệu xuất ra của 基本ID",
+      "actual": "Khớp ở 12910 (12 profile) và 128104 (309/165/320/104/52/46)",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "",
+      "where": [
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-13",
+      "type": "Nội dung CSV",
+      "check": "Dòng trống",
+      "expected": "1 dòng trống sau NumberOfLevels",
+      "actual": "Có",
+      "status": "OK",
+      "source": "Q&A No.25",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "4-14",
+      "type": "Nội dung CSV",
+      "check": "Đơn vị Depth",
+      "expected": "Ghi dbar hay m trên header",
+      "actual": "Không có",
+      "status": "Pending",
+      "source": "Q&A No.17",
+      "memo": "Chốt cú pháp ghi đơn vị (Q4)",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-1",
+      "type": "Nội dung CSV",
+      "check": "Dòng tiêu đề",
+      "expected": "`Depth,Temperature,Salinity`",
+      "actual": "Có",
+      "status": "OK",
+      "source": "docx",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-2",
+      "type": "Nội dung CSV",
+      "check": "Số dòng",
+      "expected": "= NumberOfLevels",
+      "actual": "Khớp (xem 4-12)",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "",
+      "where": [
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-3",
+      "type": "Nội dung CSV",
+      "check": "Depth",
+      "expected": "3 chữ số thập phân. 圧力 nếu データ項目コード = `Pressure_kPa`, ngược lại 深度",
+      "actual": "130609: `0.100`. 128104 (項目 `Depth_m`): dùng 深度, 0.000 → 308.000",
+      "status": "OK",
+      "source": "設計 §3.2",
+      "memo": "",
+      "where": [
+        "Source code",
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-4",
+      "type": "Nội dung CSV",
+      "check": "Temperature",
+      "expected": "4 chữ số thập phân, = 水温＿ｔ９０",
+      "actual": "130609: `26.0970`. 128104: 999.9999 vì t90 NULL (xem 5-13)",
+      "status": "OK",
+      "source": "設計 §3.2",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-5",
+      "type": "Nội dung CSV",
+      "check": "Salinity",
+      "expected": "4 chữ số thập phân, = 塩分＿ＰＳ",
+      "actual": "`30.0400`; 128104: ~`33.6720`, khớp DB (33.672)",
+      "status": "OK",
+      "source": "設計 §3.2",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "5-6",
+      "type": "Nội dung CSV",
+      "check": "Temp/Sal NULL",
+      "expected": "`999.9999`",
+      "actual": "Code ra `999.9999`",
+      "status": "OK",
+      "source": "設計 §3.1, Q&A No.24",
+      "memo": "Q&A No.24 đang xem lại giá trị (Q6)",
+      "where": [
+        "Source code",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-7",
+      "type": "Nội dung CSV",
+      "check": "Depth NULL",
+      "expected": "Chưa định nghĩa",
+      "actual": "Code **bỏ qua dòng** (không xuất)",
+      "status": "Pending",
+      "source": "–",
+      "memo": "Chốt xử lý Depth NULL (Q6)",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "5-8",
+      "type": "Nội dung CSV",
+      "check": "Thứ tự dòng",
+      "expected": "Độ sâu tăng dần",
+      "actual": "Tăng dần, không đảo (128104)",
+      "status": "OK",
+      "source": "–",
+      "memo": "",
+      "where": [
+        "Source code",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-9",
+      "type": "Nội dung CSV",
+      "check": "Giới hạn độ sâu",
+      "expected": "Không giới hạn (2500m chỉ áp dụng TESAC)",
+      "actual": "Code bỏ điểm **≥ 2500 m**: `_section_points` → `_raw_level_points` dùng `_is_level` (`< 2500`). Chạy offline: 2500.0, 2500.3 bị bỏ",
+      "status": "NG",
+      "source": "設計 FN-001/002",
+      "memo": "Phát hiện khi test FN-001 3-10 (2026-11-25). DB có dữ liệu thật > 2500 m (vd FISID 105248, 深度 tới 3103 m) → CSV sẽ mất khoảng 600 m cuối. Sửa: CSV không áp `_LEVEL_LIMIT`",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "5-10",
+      "type": "Nội dung CSV",
+      "check": "Dữ liệu 10cm",
+      "expected": "Xuất nguyên, không gom về 1m",
+      "actual": "130609: 0.1, 0.2…",
+      "status": "OK",
+      "source": "設計 FN-002",
+      "memo": "",
+      "where": [
+        "CSV 130609"
+      ]
+    },
+    {
+      "no": "5-11",
+      "type": "Nội dung CSV",
+      "check": "Ngăn cách profile",
+      "expected": "Không dòng trống, dòng cuối nối liền `Time(UTC)` profile sau",
+      "actual": "Đúng",
+      "status": "OK",
+      "source": "docx",
+      "memo": "",
+      "where": [
+        "CSV 130609",
+        "CSV 12910",
+        "CSV 128104"
+      ]
+    },
+    {
+      "no": "5-12",
+      "type": "Nội dung CSV",
+      "check": "Thứ tự profile",
+      "expected": "基本ID tăng dần",
+      "actual": "Sort theo 基本ID",
+      "status": "OK",
+      "source": "設計 §3.5",
+      "memo": "",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "5-13",
+      "type": "Nội dung CSV",
+      "check": "Nhiệt độ đăng ký theo thang t68",
+      "expected": "Thiết kế chỉ quy định 水温＿ｔ９０ (ITS-90); không nhắc 水温＿ｔ６８",
+      "actual": "128104: Temperature = 999.9999 ở 996/996 dòng. DB: t68 có 996/996, t90 = 0 (項目 `Temperature_t68_℃`)",
+      "status": "Pending",
+      "source": "設計 §3.1, §3.2; DB 2026-11-12",
+      "memo": "Code đúng thiết kế, nhưng spec thiếu case t68. Hỏi JAFIC: khi t90 NULL có dùng t68 không; xuất nguyên hay đổi sang t90 (T90 = T68 / 1.00024); tương tự 塩分＿‰. FN-001 cùng vấn đề",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "6-1",
+      "type": "Nội dung CSV",
+      "check": "Số profile",
+      "expected": "= số 基本ID của FISID trong DB",
+      "actual": "128104: file 6 = DB 6",
+      "status": "OK",
+      "source": "DB 2026-11-12",
+      "memo": "130609 (26), 12910 (12) chưa so DB",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "6-2",
+      "type": "Nội dung CSV",
+      "check": "Số dòng mỗi profile",
+      "expected": "= số dòng 測点観測＿データ có Depth hợp lệ",
+      "actual": "128104: 309/165/320/104/52/46, khớp DB",
+      "status": "OK",
+      "source": "DB 2026-11-12",
+      "memo": "",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "6-3",
+      "type": "Nội dung CSV",
+      "check": "Giá trị mẫu",
+      "expected": "Time, Lat/Lon, vài dòng đầu/cuối khớp DB / sample xlsx",
+      "actual": "128104: Salinity mẫu khớp. Time, Lat/Lon chưa so",
+      "status": "Chưa kiểm tra",
+      "source": "別紙3 サンプルデータ",
+      "memo": "Gộp kiểm tra cùng 4-3 ~ 4-6",
+      "where": [
+        "CSV 128104",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "7-1",
+      "type": "Lưu trữ S3 & chạy lại",
+      "check": "TESAC + FRAROMS",
+      "expected": "`FRAROMS/hasTesacFRAROMS/{năm}/`",
+      "actual": "Đúng theo code",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §12",
+      "memo": "Xác nhận trên S3 stg",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "7-2",
+      "type": "Lưu trữ S3 & chạy lại",
+      "check": "Chỉ FRAROMS",
+      "expected": "`FRAROMS/JustFRAROMS/{năm}/`",
+      "actual": "Đúng theo code",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §12",
+      "memo": "Xác nhận trên S3 stg",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "7-3",
+      "type": "Lưu trữ S3 & chạy lại",
+      "check": "Năm của thư mục",
+      "expected": "Năm của ngày quan trắc đầu tiên trong FISID",
+      "actual": "Code lấy năm UTC của profile đầu theo 基本ID",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §12",
+      "memo": "Test: 基本ID nhỏ nhất không phải ngày sớm nhất; quan trắc 1/1 trước 09:00 JST",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "7-4",
+      "type": "Lưu trữ S3 & chạy lại",
+      "check": "Phạm vi năm",
+      "expected": "Thư mục 2026–2031",
+      "actual": "Tạo theo năm động, không giới hạn. 128104 (2024) sẽ vào thư mục 2024",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §12",
+      "memo": "Xác nhận dữ liệu cũ (2024) được đặt ở đâu",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "7-5",
+      "type": "Lưu trữ S3 & chạy lại",
+      "check": "Content-Type",
+      "expected": "`text/csv`",
+      "actual": "`text/csv` theo code",
+      "status": "Chưa kiểm tra",
+      "source": "–",
+      "memo": "Xác nhận metadata object trên S3",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "7-6",
+      "type": "Lưu trữ S3 & chạy lại",
+      "check": "Truy cập SFTP",
+      "expected": "User FRAROMS kết nối SFTP, tải được file, xem được thời gian cập nhật",
+      "actual": "Code không quản lý",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §12, Q&A No.7/20",
+      "memo": "Kiểm tra Transfer Family trên AWS",
+      "where": [
+        "Transfer Family (SFTP)"
+      ]
+    },
+    {
+      "no": "8-1",
+      "type": "Lưu trữ S3 & chạy lại",
+      "check": "Chạy lại cùng FISID",
+      "expected": "File cũ chuyển sang `FRAROMS/LogicalDelition/`, thêm file mới",
+      "actual": "Code copy + delete sang `LogicalDelition`",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §4, Q&A No.21",
+      "memo": "",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "8-2",
+      "type": "Lưu trữ S3 & chạy lại",
+      "check": "Ghi log",
+      "expected": "Log tên file cũ, từ đâu, đến đâu",
+      "actual": "Có log `archive` + 「既存ファイル…を移動しました」",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §4",
+      "memo": "",
+      "where": [
+        "Source code",
+        "CloudWatch"
+      ]
+    },
+    {
+      "no": "8-3",
+      "type": "Lưu trữ S3 & chạy lại",
+      "check": "Chạy lại với flag khác",
+      "expected": "File cũ ở thư mục kia (Just ↔ hasTesac) cũng bị xóa logic",
+      "actual": "Đã đọc code: chỉ tìm trong `<thư mục của lần chạy>/<năm của CSV mới>/` → CSV cũ ở thư mục kia bị sót, FRA thấy 2 CSV",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §4",
+      "memo": "Nghi lỗi, ưu tiên test. Hình minh họa + bước tái hiện: tab **8-3 Bug chạy lại**",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "8-4",
+      "type": "Lưu trữ S3 & chạy lại",
+      "check": "Năm thay đổi khi sửa dữ liệu",
+      "expected": "File ở năm cũ cũng bị xóa logic",
+      "actual": "Code chỉ archive theo năm của file mới → nghi còn sót file",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §4",
+      "memo": "Nghi lỗi, ưu tiên test",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "8-5",
+      "type": "Lưu trữ S3 & chạy lại",
+      "check": "FISID trùng tiền tố",
+      "expected": "Chạy `1306` không ảnh hưởng file `130609`",
+      "actual": "So khớp `_{FISID}_` / `_{FISID}.`",
+      "status": "Chưa kiểm tra",
+      "source": "–",
+      "memo": "",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "9-1",
+      "type": "Lambda & vận hành",
+      "check": "Log thao tác",
+      "expected": "CloudWatch có start/end, `userId`, FISID, tên file",
+      "actual": "Có `log_deliver` (start, query, csv_built, s3_put, end)",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §11",
+      "memo": "Xác nhận trên CloudWatch",
+      "where": [
+        "Source code",
+        "CloudWatch"
+      ]
+    },
+    {
+      "no": "9-2",
+      "type": "Lambda & vận hành",
+      "check": "Log lỗi",
+      "expected": "Exception ghi rõ nội dung",
+      "actual": "Có `s3_put_failed`, `archive_failed`. Lỗi DB chưa test",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §11",
+      "memo": "",
+      "where": [
+        "Source code",
+        "CloudWatch"
+      ]
+    },
+    {
+      "no": "9-3",
+      "type": "Lambda & vận hành",
+      "check": "Monitoring",
+      "expected": "Có alarm cho Lambda trên CloudWatch",
+      "actual": "Không có trong IaC",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §11",
+      "memo": "Kiểm tra trên AWS",
+      "where": [
+        "CloudWatch"
+      ]
+    },
+    {
+      "no": "9-4",
+      "type": "Lambda & vận hành",
+      "check": "Quyền IAM",
+      "expected": "Chỉ user được chỉ định mới invoke được Lambda",
+      "actual": "–",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §13",
+      "memo": "Kiểm tra trên AWS",
+      "where": [
+        "IAM"
+      ]
+    },
+    {
+      "no": "9-5",
+      "type": "Lambda & vận hành",
+      "check": "Thời gian chạy",
+      "expected": "FISID lớn nhất xong trong Timeout (60 giây)",
+      "actual": "–",
+      "status": "Chưa kiểm tra",
+      "source": "–",
+      "memo": "",
+      "where": [
+        "Lambda stg",
+        "CloudWatch"
+      ]
+    }
+  ],
+  "footerHtml": "Status: <b>OK</b> đạt · <b>NG</b> không đạt · <b>Pending</b> chờ JAFIC chốt (nội dung cần chốt ghi ở Memo) · <b>Chưa kiểm tra</b> cần chạy trên stg / AWS để xác nhận.<br>Kiểm tra trên: CSV 130609 = <code>fraroms_130609_20261104140346.csv</code>, CSV 12910 = <code>fraroms_12910_20261110134336.csv</code>, CSV 128104 = <code>fraroms_128104_20261112102510.csv</code> (Phase01/OutputFile); Source code = <code>backend/api/common/</code>, <code>common/s3_util.py</code>; DB Oracle = SAMPLE_DB (SELECT 2026-11-12).<br>\n    Nguồn: 構築仕様書 = 別紙3 構築仕様書; 設計 = 別紙5 FN-002 機能設計書; docx = 新FRESCOデータ受け渡し方法案20260804.docx; Q&A = 要件管理表 xlsx (20260901)."
+}

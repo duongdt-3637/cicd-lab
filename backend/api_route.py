@@ -1,7 +1,8 @@
-from api.common import health_check, hello, native
+from api.common import docs, health_check, hello, native
 
 API_ROUTE = {
     r"/health_check": {"class": health_check.HealthCheckApi},
+    r"/docs": {"class": docs.DocsApi},
     r"/hello": {"class": hello.HelloApi},
     r"/native/hello": {"class": native.NativeHelloApi},
 }

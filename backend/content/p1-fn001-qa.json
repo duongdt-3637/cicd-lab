@@ -1,0 +1,572 @@
+{
+  "docId": "p1-fn001-qa",
+  "phase": "P1",
+  "type": "qa",
+  "title": "Bảng QA kiểm chứng FN-001",
+  "info": [
+    {
+      "label": "Chức năng",
+      "html": "FN-001 TESAC通報 (Phase01)"
+    },
+    {
+      "label": "Đối tượng test",
+      "html": "Lambda <code>sample-lambda-{stg/prd}</code>, luồng <code>is_tesac</code>; chương trình <code>tesac.c</code>"
+    },
+    {
+      "label": "Môi trường",
+      "html": "stg"
+    },
+    {
+      "label": "Test data",
+      "html": "<ul>\n              <li><code>input_12910_1_20261110134336.txt</code> / <code>input_12910_2_20261110134336.txt</code></li>\n              <li><code>tesac_12910_1_20261110134336.txt</code> / <code>tesac_12910_10_20261110134336.txt</code></li>\n              <li><code>input_105248_1_20261125134453.txt</code> (dữ liệu sâu ~3100 m)</li>\n            </ul>"
+    },
+    {
+      "label": "Dữ liệu đối chiếu",
+      "html": "<code>fraroms_12910_20261110134336.csv</code> (cùng FISID, dữ liệu 10cm)"
+    },
+    {
+      "label": "Tài liệu tham chiếu",
+      "html": "別紙4 FN-001 機能設計書, 別紙3 構築仕様書, TESAC_Cプログラム詳細設計書, inputsample_xctd.txt"
+    },
+    {
+      "label": "Người test",
+      "html": ""
+    },
+    {
+      "label": "Ngày test / cập nhật",
+      "html": "2026-11-25"
+    }
+  ],
+  "statuses": [
+    {
+      "name": "OK",
+      "desc": "Đạt: output khớp với thiết kế / yêu cầu."
+    },
+    {
+      "name": "NG",
+      "desc": "Không đạt: output sai so với thiết kế, cần sửa code."
+    },
+    {
+      "name": "Pending",
+      "desc": "Chờ JAFIC chốt: spec chưa rõ hoặc còn mâu thuẫn. Nội dung cần chốt ghi ở cột Memo."
+    },
+    {
+      "name": "Chưa kiểm tra",
+      "desc": "Chưa xác nhận được: cần chạy trên stg / AWS hoặc đối chiếu DB."
+    }
+  ],
+  "rows": [
+    {
+      "no": "1-1",
+      "type": "Lambda & vận hành",
+      "check": "`is_tesac=true`",
+      "expected": "Tạo Input + TESAC cho từng 基本ID, lưu S3, gửi mail",
+      "actual": "Code: `_input_file_records` chạy khi `is_tesac`, sau đó `_send_tesac_mails`",
+      "status": "OK",
+      "source": "構築仕様書 §10",
+      "memo": "",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "1-2",
+      "type": "Lambda & vận hành",
+      "check": "`is_tesac=false`",
+      "expected": "Không tạo TESAC, không gửi mail",
+      "actual": "Đúng theo code",
+      "status": "OK",
+      "source": "構築仕様書 §10",
+      "memo": "",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "1-3",
+      "type": "Lambda & vận hành",
+      "check": "Nguồn dữ liệu",
+      "expected": "Spec ghi 「MySQLのSAMPLEスキーマ」; 設計 FN-001 ghi SAMPLE_DB",
+      "actual": "Code đọc **Oracle** SAMPLE_DB",
+      "status": "Pending",
+      "source": "構築仕様書 §6, 設計 §1",
+      "memo": "Cùng câu hỏi với FN-002 1-6 (Q7)",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "1-4",
+      "type": "Lambda & vận hành",
+      "check": "Lỗi khi chạy `tesac.c`",
+      "expected": "Báo lỗi, ghi log",
+      "actual": "Code raise lỗi kèm stderr của binary",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §11",
+      "memo": "Test với dữ liệu làm tesac.c lỗi",
+      "where": [
+        "Source code",
+        "Lambda stg"
+      ]
+    },
+    {
+      "no": "1-5",
+      "type": "Lambda & vận hành",
+      "check": "Log thao tác",
+      "expected": "Log FISID, 基本ID, tên file, mail đã gửi",
+      "actual": "Có `tesac_run`, `tesac_built`, `mail_start`, `mail_done`",
+      "status": "Chưa kiểm tra",
+      "source": "構築仕様書 §11",
+      "memo": "Xác nhận trên CloudWatch",
+      "where": [
+        "Source code",
+        "CloudWatch"
+      ]
+    },
+    {
+      "no": "2-1",
+      "type": "Định dạng file",
+      "check": "Đơn vị file",
+      "expected": "1 基本ID = 1 Input file + 1 TESAC file",
+      "actual": "Tách theo 基本ID: `input_12910_1`, `input_12910_2`, `tesac_12910_1`, `tesac_12910_10`",
+      "status": "OK",
+      "source": "設計 §1",
+      "memo": "Thư mục mẫu chỉ có một phần (thiếu input_10, tesac_2)",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2",
+        "TESAC 12910-1",
+        "TESAC 12910-10"
+      ]
+    },
+    {
+      "no": "2-2",
+      "type": "Định dạng file",
+      "check": "Tên Input file",
+      "expected": "`input_{FISID}_{基本ID}_{YYYYMMDDHHMMSS}.txt`",
+      "actual": "`input_12910_1_20261110134336.txt`",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2"
+      ]
+    },
+    {
+      "no": "2-3",
+      "type": "Định dạng file",
+      "check": "Tên TESAC file",
+      "expected": "Thay `input` bằng `tesac`",
+      "actual": "`tesac_12910_1_20261110134336.txt`",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "",
+      "where": [
+        "TESAC 12910-1",
+        "TESAC 12910-10"
+      ]
+    },
+    {
+      "no": "2-4",
+      "type": "Định dạng file",
+      "check": "Múi giờ timestamp tên file",
+      "expected": "設計: ngày giờ tạo file. JST hay UTC chưa ghi",
+      "actual": "JST",
+      "status": "Pending",
+      "source": "設計 §3.4",
+      "memo": "Cùng Q1 của FN-002",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2",
+        "TESAC 12910-1",
+        "TESAC 12910-10"
+      ]
+    },
+    {
+      "no": "2-5",
+      "type": "Định dạng file",
+      "check": "Xuống dòng",
+      "expected": "LF",
+      "actual": "LF (0 CR) ở cả 4 file",
+      "status": "OK",
+      "source": "–",
+      "memo": "",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2",
+        "TESAC 12910-1",
+        "TESAC 12910-10"
+      ]
+    },
+    {
+      "no": "2-6",
+      "type": "Định dạng file",
+      "check": "Cấu trúc Input file",
+      "expected": "Giống `inputsample_xctd.txt`: SHIP, FACTS, INST, DATA_NUM, DATE, TIME, LAT, LON, (DEPTH), BEGIN_DATA…END_DATA",
+      "actual": "Đủ key, đúng thứ tự. Thiếu DEPTH (xem 3-7)",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2"
+      ]
+    },
+    {
+      "no": "3-1",
+      "type": "Nội dung Input/TESAC",
+      "check": "SHIP",
+      "expected": "Call sign (tối đa 5 ký tự) từ DT-002 theo 調査船コード",
+      "actual": "`SHIP  XXXX` cố định trong code; TESAC kết thúc bằng `XXXX=`",
+      "status": "NG",
+      "source": "設計 §3.4",
+      "memo": "DT-002 chưa có (Q5 FN-002). Code `_build_input_text` hard-code",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2",
+        "TESAC 12910-1",
+        "TESAC 12910-10",
+        "Source code"
+      ]
+    },
+    {
+      "no": "3-2",
+      "type": "Nội dung Input/TESAC",
+      "check": "INST",
+      "expected": "Mã máy đo từ DT-002 theo 測器コード",
+      "actual": "`INST_XCTD` cố định. FISID 12910 thực tế là `ACL208DK` (theo CSV 12910)",
+      "status": "NG",
+      "source": "設計 §3.4",
+      "memo": "Cần master DT-002 cho 測器",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2",
+        "CSV 12910",
+        "Source code"
+      ]
+    },
+    {
+      "no": "3-3",
+      "type": "Nội dung Input/TESAC",
+      "check": "FACTS",
+      "expected": "Hệ số độ muối = 1",
+      "actual": "`FACTS 1`",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2"
+      ]
+    },
+    {
+      "no": "3-4",
+      "type": "Nội dung Input/TESAC",
+      "check": "DATA_NUM",
+      "expected": "= số điểm dữ liệu (nông hơn 2500 m)",
+      "actual": "Input 1: 10 = 10 dòng; Input 2: 15 = 15 dòng",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2"
+      ]
+    },
+    {
+      "no": "3-5",
+      "type": "Nội dung Input/TESAC",
+      "check": "DATE / TIME",
+      "expected": "観測開始年月日 + 時間 (JST) đổi sang UTC",
+      "actual": "Khớp DB (SELECT 2026-11-25): 12910-1 `20010604/830` → `2001/06/03 23:30`; 12910-2 `20010604/910` → `2001/06/04 00:10`; 105248-1 `20110127/228` → `2011/01/26 17:28`. TESAC `03061 2330`",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "Cả 3 là case JST < 09:00 (lùi ngày). 観測開始時間 lưu dạng số không có 0 đầu (`228`), code xử lý đúng",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2",
+        "TESAC 12910-1",
+        "TESAC 12910-10",
+        "CSV 12910",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "3-6",
+      "type": "Nội dung Input/TESAC",
+      "check": "LAT / LON",
+      "expected": "`DDD.MMSS` → `DDD MM.MMM` (vd 137.2425 E → 137 24.416 E)",
+      "actual": "`33 38.166 N` / `131 8.000 E`, khớp CSV 12910 (33.63611 / 131.13333). TESAC `133636 131133`",
+      "status": "OK",
+      "source": "設計 §3.4",
+      "memo": "Code cắt (không làm tròn) chữ số thứ 3, giống ví dụ trong 設計",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2",
+        "TESAC 12910-1",
+        "TESAC 12910-10",
+        "CSV 12910"
+      ]
+    },
+    {
+      "no": "3-7",
+      "type": "Nội dung Input/TESAC",
+      "check": "DEPTH",
+      "expected": "= 測点観測＿基本.海底深度; NULL thì không ghi",
+      "actual": "Không có dòng DEPTH. Code không SELECT 海底深度 và không ghi key này",
+      "status": "NG",
+      "source": "設計 §3.4",
+      "memo": "Cần thêm 海底深度 vào SQL và Input file",
+      "where": [
+        "Input 12910-1",
+        "Input 12910-2",
+        "Source code"
+      ]
+    },
+    {
+      "no": "3-8",
+      "type": "Nội dung Input/TESAC",
+      "check": "Nhiệt độ / độ muối",
+      "expected": "水温＿ｔ９０ / 塩分＿ＰＳ; NULL → `-999`",
+      "actual": "Code `_fmt_obs` ra `-999`. 12910 không có NULL",
+      "status": "OK",
+      "source": "設計 §3.1, §3.2",
+      "memo": "",
+      "where": [
+        "Source code",
+        "Input 12910-1",
+        "Input 12910-2"
+      ]
+    },
+    {
+      "no": "3-9",
+      "type": "Nội dung Input/TESAC",
+      "check": "Nhiệt độ đăng ký theo t68",
+      "expected": "Thiết kế chỉ quy định 水温＿ｔ９０",
+      "actual": "Dữ liệu chỉ có t68 sẽ ra `-999` toàn bộ (như FISID 128104 ở FN-002)",
+      "status": "Pending",
+      "source": "設計 §3.2",
+      "memo": "Cùng câu hỏi với FN-002 5-13",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "3-10",
+      "type": "Nội dung Input/TESAC",
+      "check": "Độ sâu",
+      "expected": "圧力 nếu データ項目コード = `Pressure_kPa`, ngược lại 深度; làm tròn về m",
+      "actual": "Nhánh 深度: gom về bước 1 m. Nhánh 圧力 (`_pressure_points`): **giữ nguyên mọi điểm**. Tái hiện offline 25 điểm 0.1→2.5: ra `DATA_NUM 25` thay vì 3",
+      "status": "Pending",
+      "source": "設計 §3.2, §3.5",
+      "memo": "Sửa `_build_input_text`, `_depth_points`, `_interpolate_obs` để nhánh 圧力 dùng `_depth_points`. Chi tiết + SQL đối chiếu: tab **3-10 Độ sâu 圧力**. Còn chờ: đơn vị 圧力 (kPa?), test FISID thật (130609)",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "3-11",
+      "type": "Nội dung Input/TESAC",
+      "check": "Dữ liệu 10cm",
+      "expected": "Mỗi mét lấy giá trị gần nhất",
+      "actual": "Input 1 tại 1/5/7 m (21.45/32.5, 21.18/32.59, 20.08/32.7) khớp CSV 12910 tại 1.000/5.000/7.000",
+      "status": "OK",
+      "source": "設計 §3.5",
+      "memo": "Khi hai điểm cách đều, code nội suy (thiết kế không nói)",
+      "where": [
+        "Input 12910-1",
+        "CSV 12910"
+      ]
+    },
+    {
+      "no": "3-12",
+      "type": "Nội dung Input/TESAC",
+      "check": "Giới hạn 2500 m",
+      "expected": "Chỉ lấy tới 2500 m",
+      "actual": "Code `_LEVEL_LIMIT = 2500`, điều kiện `< 2500` → Input tối đa 2499 dòng. tesac.c: `NMAX = 2500` là số dòng tối đa, và `if(num>=NMAX) num=NMAX-1` → chỉ dùng tối đa 2499 dòng",
+      "status": "OK",
+      "source": "設計 §3.1, §3.4; tesac.c",
+      "memo": "2500 thực chất là giới hạn số dòng của tesac.c (bước 1 m ≈ 2500 m). Dù hiểu 「2500mまで」 (§3.1) hay 「2500mよりも浅い」 (§3.4), điện văn TESAC vẫn như nhau → không cần hỏi JAFIC",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "3-13",
+      "type": "Nội dung Input/TESAC",
+      "check": "Định dạng điện văn TESAC",
+      "expected": "Do `tesac.c` tạo: KKYY, ngày giờ, vị trí, nhóm số liệu, call sign, kết thúc `=`",
+      "actual": "`KKYY 03061 2330/ 133636 131133 88882 00000` … `XXXX=`",
+      "status": "OK",
+      "source": "TESAC_Cプログラム詳細設計書",
+      "memo": "Nội dung số liệu phụ thuộc tesac.c (chương trình có sẵn)",
+      "where": [
+        "TESAC 12910-1",
+        "TESAC 12910-10"
+      ]
+    },
+    {
+      "no": "3-14",
+      "type": "Nội dung Input/TESAC",
+      "check": "Độ sâu bị ghi trùng (nhiều chuỗi đo)",
+      "expected": "Mỗi mét 1 dòng; `DATA_NUM` = số mét",
+      "actual": "`input_105248_1`: **mỗi mét 1–2499 xuất hiện 2 lần**, 2 bộ giá trị khác nhau (vd `1.0 3.48 33.242` / `1.0 3.695 33.202`) → `DATA_NUM 4998`. tesac.c chỉ đọc 2499 dòng đầu → chỉ tới ~1250 m, nhiệt độ nhảy qua lại giữa 2 chuỗi",
+      "status": "Pending",
+      "source": "設計 §3.4, §3.5",
+      "memo": "Nguyên nhân (DB 2026-11-25): 1 基本ID chứa **cả lượt xuống và lượt lên** của CTD. `データ１ＩＤ` 1→~3103 = xuống (深度 1→3103 m), ~3104→6205 = lên (3103→1 m). 項目 chỉ có 1 bộ (Depth_m / t90 / PS). Code `_depth_points` ghi tất cả điểm cùng độ sâu (`for row in nearest`). **Hỏi JAFIC:** chỉ dùng lượt xuống hay cả hai; nhận biết lượt xuống theo thứ tự `データ１ＩＤ` được không. FN-002 CSV cũng chứa cả 2 lượt",
+      "where": [
+        "Input 105248-1",
+        "Source code",
+        "DB Oracle"
+      ]
+    },
+    {
+      "no": "4-1",
+      "type": "Lưu trữ S3 & mail",
+      "check": "Lưu S3",
+      "expected": "Input + TESAC lưu vào `Tesac/`",
+      "actual": "Code lưu vào `Tesac/`; nếu chỉ TESAC thì lưu thêm `FRAROMS/JustTesac/{năm}/`",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §3, 構築仕様書 §12",
+      "memo": "Xác nhận trên S3 stg",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    },
+    {
+      "no": "4-2",
+      "type": "Lưu trữ S3 & mail",
+      "check": "Truy cập SFTP",
+      "expected": "User FRAROMS tải được file TESAC qua SFTP",
+      "actual": "Code không quản lý",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §3",
+      "memo": "Kiểm tra Transfer Family",
+      "where": [
+        "Transfer Family (SFTP)"
+      ]
+    },
+    {
+      "no": "4-3",
+      "type": "Lưu trữ S3 & mail",
+      "check": "Số mail",
+      "expected": "1 mail cho mỗi 基本ID",
+      "actual": "Code gửi 1 mail cho mỗi TESAC file",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §3",
+      "memo": "Đúng theo code; xác nhận trong hộp thư test",
+      "where": [
+        "Source code",
+        "Hộp thư test"
+      ]
+    },
+    {
+      "no": "4-4",
+      "type": "Lưu trữ S3 & mail",
+      "check": "Tiêu đề mail",
+      "expected": "Tên TESAC file bỏ đuôi (vd `tesac_30234_2_20260903122322`)",
+      "actual": "Code dùng `os.path.splitext(output_name)[0]`",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §3",
+      "memo": "Đúng theo code; xác nhận trong hộp thư test",
+      "where": [
+        "Source code",
+        "Hộp thư test"
+      ]
+    },
+    {
+      "no": "4-5",
+      "type": "Lưu trữ S3 & mail",
+      "check": "Nội dung mail",
+      "expected": "本文 = nội dung TESAC file; 添付 = TESAC file",
+      "actual": "本文 = biến môi trường `TESAC_MAIL_CONTENT` (mặc định `<p>TESAC</p>`, HTML); TESAC file chỉ có trong file đính kèm",
+      "status": "Pending",
+      "source": "設計 §3",
+      "memo": "Sửa để đưa nội dung TESAC vào phần thân mail",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "4-6",
+      "type": "Lưu trữ S3 & mail",
+      "check": "Địa chỉ gửi / nhận",
+      "expected": "Khai báo trong file cấu hình, thay đổi được",
+      "actual": "Biến môi trường `ADMIN_MAIL`, `TESAC_MAIL_TO`",
+      "status": "OK",
+      "source": "設計 §3, 構築仕様書 DT-003",
+      "memo": "",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "4-7",
+      "type": "Lưu trữ S3 & mail",
+      "check": "Không gửi nhầm tới 気象庁",
+      "expected": "Khi phát triển chỉ gửi `monitor@example.com`; không gửi `agency@example.com` khi chưa có chỉ thị JAFIC",
+      "actual": "Phụ thuộc giá trị `TESAC_MAIL_TO` trên Lambda",
+      "status": "Chưa kiểm tra",
+      "source": "設計 §3",
+      "memo": "Quan trọng: kiểm tra biến môi trường Lambda stg và prd trước khi test",
+      "where": [
+        "Lambda stg"
+      ]
+    },
+    {
+      "no": "4-8",
+      "type": "Lưu trữ S3 & mail",
+      "check": "Cách gửi mail",
+      "expected": "Dùng dịch vụ AWS; khi hạ tầng chưa có thì dùng mail server của bên phát triển hoặc JAFIC",
+      "actual": "Code gửi qua SMTP (`smtplib`)",
+      "status": "Pending",
+      "source": "設計 §3",
+      "memo": "Chốt SES hay SMTP",
+      "where": [
+        "Source code"
+      ]
+    },
+    {
+      "no": "4-9",
+      "type": "Lưu trữ S3 & mail",
+      "check": "Lưu nội dung mail đã gửi",
+      "expected": "Lưu được bằng chức năng AWS",
+      "actual": "Chỉ có log `mail_start` / `mail_done` (tiêu đề, người nhận); không lưu nội dung",
+      "status": "Pending",
+      "source": "設計 §3",
+      "memo": "Hỏi JAFIC: file TESAC trên S3 + log có đủ thay cho bản lưu mail không",
+      "where": [
+        "Source code",
+        "CloudWatch"
+      ]
+    },
+    {
+      "no": "4-10",
+      "type": "Lưu trữ S3 & mail",
+      "check": "Tiêu đề / nội dung chính thức",
+      "expected": "Chốt với 気象庁 rồi bổ sung vào spec",
+      "actual": "Chưa có",
+      "status": "Pending",
+      "source": "設計 §3",
+      "memo": "Chờ JAFIC điều chỉnh với 気象庁",
+      "where": []
+    },
+    {
+      "no": "4-11",
+      "type": "Lưu trữ S3 & mail",
+      "check": "Chạy lại cùng FISID",
+      "expected": "Thiết kế FN-001 không quy định",
+      "actual": "Code không chuyển TESAC file cũ trong `Tesac/`, và gửi lại mail",
+      "status": "Chưa kiểm tra",
+      "source": "–",
+      "memo": "Hỏi JAFIC: chạy lại có gửi lại mail cho 気象庁 không",
+      "where": [
+        "Source code",
+        "S3 stg"
+      ]
+    }
+  ],
+  "footerHtml": "Status: <b>OK</b> đạt · <b>NG</b> không đạt · <b>Pending</b> chờ JAFIC chốt (nội dung cần chốt ghi ở Memo) · <b>Chưa kiểm tra</b> cần chạy trên stg / AWS để xác nhận.<br>Kiểm tra trên: Input 12910-1/2 = <code>input_12910_{1,2}_20261110134336.txt</code>, TESAC 12910-1/10 = <code>tesac_12910_{1,10}_20261110134336.txt</code>, Input 105248-1 = <code>input_105248_1_20261125134453.txt</code>, CSV 12910 = <code>fraroms_12910_20261110134336.csv</code> (Phase01/OutputFile); Source code = <code>backend/api/common/native.py</code>, <code>common/s3_util.py</code>, <code>common/mail_util.py</code>.<br>\n    Nguồn: 設計 = 別紙4 FN-001 機能設計書; 構築仕様書 = 別紙3 構築仕様書."
+}

@@ -1,0 +1,44 @@
+{
+  "phases": [
+    {
+      "id": "P1",
+      "label": "Phase01",
+      "name": "TESAC・FRAROMS",
+      "desc": "QA FN-001 / FN-002",
+      "tabs": [
+        {
+          "docId": "p1-fn001-qa",
+          "code": "FN-001",
+          "badge": null,
+          "label": "TESAC通報 QA",
+          "sub": null,
+          "type": "qa"
+        },
+        {
+          "docId": "p1-fn002-qa",
+          "code": "FN-002",
+          "badge": null,
+          "label": "FRAROMS送信 QA",
+          "sub": null,
+          "type": "qa"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "Phase02",
+      "name": "sample-repo",
+      "desc": "Danh sách API backend",
+      "tabs": [
+        {
+          "docId": "p2-api-list",
+          "code": null,
+          "badge": null,
+          "label": "API List",
+          "sub": null,
+          "type": "html"
+        }
+      ]
+    }
+  ]
+}
