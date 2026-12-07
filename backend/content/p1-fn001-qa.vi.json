@@ -68,6 +68,10 @@
       "actual": "Code: `_input_file_records` chạy khi `is_tesac`, sau đó `_send_tesac_mails`",
       "status": "OK",
       "source": "構築仕様書 §10",
+      "reqIds": [
+        "BR-001",
+        "FN1-01"
+      ],
       "memo": "",
       "where": [
         "Source code"
@@ -81,6 +85,9 @@
       "actual": "Đúng theo code",
       "status": "OK",
       "source": "構築仕様書 §10",
+      "reqIds": [
+        "BR-001"
+      ],
       "memo": "",
       "where": [
         "Source code"
@@ -94,6 +101,7 @@
       "actual": "Code đọc **Oracle** SAMPLE_DB",
       "status": "Pending",
       "source": "構築仕様書 §6, 設計 §1",
+      "reqIds": [],
       "memo": "Cùng câu hỏi với FN-002 1-6 (Q7)",
       "where": [
         "Source code"
@@ -107,6 +115,9 @@
       "actual": "Code raise lỗi kèm stderr của binary",
       "status": "TODO",
       "source": "構築仕様書 §11",
+      "reqIds": [
+        "NF-03"
+      ],
       "memo": "Test với dữ liệu làm tesac.c lỗi",
       "where": [
         "Source code",
@@ -121,6 +132,9 @@
       "actual": "Có `tesac_run`, `tesac_built`, `mail_start`, `mail_done`",
       "status": "TODO",
       "source": "構築仕様書 §11",
+      "reqIds": [
+        "NF-03"
+      ],
       "memo": "Xác nhận trên CloudWatch",
       "where": [
         "Source code",
@@ -135,6 +149,10 @@
       "actual": "Tách theo 基本ID: `input_12910_1`, `input_12910_2`, `tesac_12910_1`, `tesac_12910_10`",
       "status": "OK",
       "source": "設計 §1",
+      "reqIds": [
+        "OUT-001",
+        "FN1-01"
+      ],
       "memo": "Thư mục mẫu chỉ có một phần (thiếu input_10, tesac_2)",
       "where": [
         "Input 12910-1",
@@ -151,6 +169,9 @@
       "actual": "`input_12910_1_20261110134336.txt`",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN1-10"
+      ],
       "memo": "",
       "where": [
         "Input 12910-1",
@@ -165,6 +186,9 @@
       "actual": "`tesac_12910_1_20261110134336.txt`",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN1-10"
+      ],
       "memo": "",
       "where": [
         "TESAC 12910-1",
@@ -179,6 +203,9 @@
       "actual": "JST",
       "status": "Pending",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN1-10"
+      ],
       "memo": "Cùng Q1 của FN-002",
       "where": [
         "Input 12910-1",
@@ -195,6 +222,7 @@
       "actual": "LF (0 CR) ở cả 4 file",
       "status": "OK",
       "source": "–",
+      "reqIds": [],
       "memo": "",
       "where": [
         "Input 12910-1",
@@ -211,6 +239,9 @@
       "actual": "Đủ key, đúng thứ tự. Thiếu DEPTH (xem 3-7)",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN1-01"
+      ],
       "memo": "",
       "where": [
         "Input 12910-1",
@@ -225,6 +256,10 @@
       "actual": "`SHIP  XXXX` cố định trong code; TESAC kết thúc bằng `XXXX=`",
       "status": "NG",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN1-08",
+        "DT-002"
+      ],
       "memo": "DT-002 chưa có (Q5 FN-002). Code `_build_input_text` hard-code",
       "where": [
         "Input 12910-1",
@@ -242,6 +277,10 @@
       "actual": "`INST_XCTD` cố định. FISID 12910 thực tế là `ACL208DK` (theo CSV 12910)",
       "status": "NG",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN1-08",
+        "DT-002"
+      ],
       "memo": "Cần master DT-002 cho 測器",
       "where": [
         "Input 12910-1",
@@ -258,6 +297,9 @@
       "actual": "`FACTS 1`",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN1-09"
+      ],
       "memo": "",
       "where": [
         "Input 12910-1",
@@ -272,6 +314,9 @@
       "actual": "Input 1: 10 = 10 dòng; Input 2: 15 = 15 dòng",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN1-07"
+      ],
       "memo": "",
       "where": [
         "Input 12910-1",
@@ -286,6 +331,9 @@
       "actual": "Khớp DB (SELECT 2026-11-25): 12910-1 `20010604/830` → `2001/06/03 23:30`; 12910-2 `20010604/910` → `2001/06/04 00:10`; 105248-1 `20110127/228` → `2011/01/26 17:28`. TESAC `03061 2330`",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN1-05"
+      ],
       "memo": "Cả 3 là case JST < 09:00 (lùi ngày). 観測開始時間 lưu dạng số không có 0 đầu (`228`), code xử lý đúng",
       "where": [
         "Input 12910-1",
@@ -304,6 +352,9 @@
       "actual": "`33 38.166 N` / `131 8.000 E`, khớp CSV 12910 (33.63611 / 131.13333). TESAC `133636 131133`",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN1-06"
+      ],
       "memo": "Code cắt (không làm tròn) chữ số thứ 3, giống ví dụ trong 設計",
       "where": [
         "Input 12910-1",
@@ -321,6 +372,9 @@
       "actual": "Không có dòng DEPTH. Code không SELECT 海底深度 và không ghi key này",
       "status": "NG",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN1-07"
+      ],
       "memo": "Cần thêm 海底深度 vào SQL và Input file",
       "where": [
         "Input 12910-1",
@@ -336,6 +390,9 @@
       "actual": "Code `_fmt_obs` ra `-999`. 12910 không có NULL",
       "status": "OK",
       "source": "設計 §3.1, §3.2",
+      "reqIds": [
+        "FN1-02"
+      ],
       "memo": "",
       "where": [
         "Source code",
@@ -351,6 +408,7 @@
       "actual": "Dữ liệu chỉ có t68 sẽ ra `-999` toàn bộ (như FISID 128104 ở FN-002)",
       "status": "Pending",
       "source": "設計 §3.2",
+      "reqIds": [],
       "memo": "Cùng câu hỏi với FN-002 5-13",
       "where": [
         "Source code"
@@ -364,6 +422,9 @@
       "actual": "Nhánh 深度: gom về bước 1 m. Nhánh 圧力 (`_pressure_points`): **giữ nguyên mọi điểm**. Tái hiện offline 25 điểm 0.1→2.5: ra `DATA_NUM 25` thay vì 3",
       "status": "Pending",
       "source": "設計 §3.2, §3.5",
+      "reqIds": [
+        "FN1-04"
+      ],
       "memo": "Sửa `_build_input_text`, `_depth_points`, `_interpolate_obs` để nhánh 圧力 dùng `_depth_points`. Chi tiết + SQL đối chiếu: tab **3-10 Độ sâu 圧力**. Còn chờ: đơn vị 圧力 (kPa?), test FISID thật (130609)",
       "where": [
         "Source code"
@@ -377,6 +438,9 @@
       "actual": "Input 1 tại 1/5/7 m (21.45/32.5, 21.18/32.59, 20.08/32.7) khớp CSV 12910 tại 1.000/5.000/7.000",
       "status": "OK",
       "source": "設計 §3.5",
+      "reqIds": [
+        "FN1-11"
+      ],
       "memo": "Khi hai điểm cách đều, code nội suy (thiết kế không nói)",
       "where": [
         "Input 12910-1",
@@ -391,6 +455,9 @@
       "actual": "Code `_LEVEL_LIMIT = 2500`, điều kiện `< 2500` → Input tối đa 2499 dòng. tesac.c: `NMAX = 2500` là số dòng tối đa, và `if(num>=NMAX) num=NMAX-1` → chỉ dùng tối đa 2499 dòng",
       "status": "OK",
       "source": "設計 §3.1, §3.4; tesac.c",
+      "reqIds": [
+        "FN1-03"
+      ],
       "memo": "2500 thực chất là giới hạn số dòng của tesac.c (bước 1 m ≈ 2500 m). Dù hiểu 「2500mまで」 (§3.1) hay 「2500mよりも浅い」 (§3.4), điện văn TESAC vẫn như nhau → không cần hỏi JAFIC",
       "where": [
         "Source code"
@@ -404,6 +471,9 @@
       "actual": "`KKYY 03061 2330/ 133636 131133 88882 00000` … `XXXX=`",
       "status": "OK",
       "source": "TESAC_Cプログラム詳細設計書",
+      "reqIds": [
+        "OUT-001"
+      ],
       "memo": "Nội dung số liệu phụ thuộc tesac.c (chương trình có sẵn)",
       "where": [
         "TESAC 12910-1",
@@ -418,6 +488,9 @@
       "actual": "`input_105248_1`: **mỗi mét 1–2499 xuất hiện 2 lần**, 2 bộ giá trị khác nhau (vd `1.0 3.48 33.242` / `1.0 3.695 33.202`) → `DATA_NUM 4998`. tesac.c chỉ đọc 2499 dòng đầu → chỉ tới ~1250 m, nhiệt độ nhảy qua lại giữa 2 chuỗi",
       "status": "Pending",
       "source": "設計 §3.4, §3.5",
+      "reqIds": [
+        "FN1-11"
+      ],
       "memo": "Nguyên nhân (DB 2026-11-25): 1 基本ID chứa **cả lượt xuống và lượt lên** của CTD. `データ１ＩＤ` 1→~3103 = xuống (深度 1→3103 m), ~3104→6205 = lên (3103→1 m). 項目 chỉ có 1 bộ (Depth_m / t90 / PS). Code `_depth_points` ghi tất cả điểm cùng độ sâu (`for row in nearest`). **Hỏi JAFIC:** chỉ dùng lượt xuống hay cả hai; nhận biết lượt xuống theo thứ tự `データ１ＩＤ` được không. FN-002 CSV cũng chứa cả 2 lượt",
       "where": [
         "Input 105248-1",
@@ -433,6 +506,10 @@
       "actual": "Code lưu vào `Tesac/`; nếu chỉ TESAC thì lưu thêm `FRAROMS/JustTesac/{năm}/`",
       "status": "TODO",
       "source": "設計 §3, 構築仕様書 §12",
+      "reqIds": [
+        "FN1-12",
+        "SYS-03"
+      ],
       "memo": "Xác nhận trên S3 stg",
       "where": [
         "Source code",
@@ -447,6 +524,10 @@
       "actual": "Code không quản lý",
       "status": "TODO",
       "source": "設計 §3",
+      "reqIds": [
+        "FN1-12",
+        "SYS-05"
+      ],
       "memo": "Kiểm tra Transfer Family",
       "where": [
         "Transfer Family (SFTP)"
@@ -460,6 +541,9 @@
       "actual": "Code gửi 1 mail cho mỗi TESAC file",
       "status": "TODO",
       "source": "設計 §3",
+      "reqIds": [
+        "FN1-13"
+      ],
       "memo": "Đúng theo code; xác nhận trong hộp thư test",
       "where": [
         "Source code",
@@ -474,6 +558,9 @@
       "actual": "Code dùng `os.path.splitext(output_name)[0]`",
       "status": "TODO",
       "source": "設計 §3",
+      "reqIds": [
+        "FN1-13"
+      ],
       "memo": "Đúng theo code; xác nhận trong hộp thư test",
       "where": [
         "Source code",
@@ -488,6 +575,9 @@
       "actual": "本文 = biến môi trường `TESAC_MAIL_CONTENT` (mặc định `<p>TESAC</p>`, HTML); TESAC file chỉ có trong file đính kèm",
       "status": "Pending",
       "source": "設計 §3",
+      "reqIds": [
+        "FN1-13"
+      ],
       "memo": "Sửa để đưa nội dung TESAC vào phần thân mail",
       "where": [
         "Source code"
@@ -501,6 +591,9 @@
       "actual": "Biến môi trường `ADMIN_MAIL`, `TESAC_MAIL_TO`",
       "status": "OK",
       "source": "設計 §3, 構築仕様書 DT-003",
+      "reqIds": [
+        "DT-003"
+      ],
       "memo": "",
       "where": [
         "Source code"
@@ -514,6 +607,10 @@
       "actual": "Phụ thuộc giá trị `TESAC_MAIL_TO` trên Lambda",
       "status": "TODO",
       "source": "設計 §3",
+      "reqIds": [
+        "FN1-14",
+        "DT-003"
+      ],
       "memo": "Quan trọng: kiểm tra biến môi trường Lambda stg và prd trước khi test",
       "where": [
         "Lambda stg"
@@ -527,6 +624,9 @@
       "actual": "Code gửi qua SMTP (`smtplib`)",
       "status": "Pending",
       "source": "設計 §3",
+      "reqIds": [
+        "FN1-15"
+      ],
       "memo": "Chốt SES hay SMTP",
       "where": [
         "Source code"
@@ -540,6 +640,9 @@
       "actual": "Chỉ có log `mail_start` / `mail_done` (tiêu đề, người nhận); không lưu nội dung",
       "status": "Pending",
       "source": "設計 §3",
+      "reqIds": [
+        "FN1-16"
+      ],
       "memo": "Hỏi JAFIC: file TESAC trên S3 + log có đủ thay cho bản lưu mail không",
       "where": [
         "Source code",
@@ -554,6 +657,9 @@
       "actual": "Chưa có",
       "status": "Pending",
       "source": "設計 §3",
+      "reqIds": [
+        "FN1-17"
+      ],
       "memo": "Chờ JAFIC điều chỉnh với 気象庁",
       "where": []
     },
@@ -565,6 +671,7 @@
       "actual": "Code không chuyển TESAC file cũ trong `Tesac/`, và gửi lại mail",
       "status": "TODO",
       "source": "–",
+      "reqIds": [],
       "memo": "Hỏi JAFIC: chạy lại có gửi lại mail cho 気象庁 không",
       "where": [
         "Source code",

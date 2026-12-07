@@ -14,6 +14,7 @@ const props = defineProps({
   lang: { type: String, default: 'vi' },
   showReview: { type: Boolean, default: true }, // bản tiếng Nhật (báo cáo khách hàng) ẩn cột Review
 })
+const emit = defineEmits(['open-req'])
 const { status, type, where, query, statusName, types, wheres, summary, rows, reset, toggleStatus } = useQaFilters(
   toRef(props, 'doc'),
   toRef(props, 'lang'),
@@ -44,8 +45,7 @@ const { status, type, where, query, statusName, types, wheres, summary, rows, re
 
   <p v-if="showReview" class="rv-help" v-html="t(lang, 'reviewLocked')"></p>
 
-  <QaTable :rows="rows" :status-name="statusName" :lang="lang" :show-review="showReview" />
-
+  <QaTable :rows="rows" :status-name="statusName" :lang="lang" :show-review="showReview" @open-req="emit('open-req', $event)" />
 </template>
 
 <style scoped>

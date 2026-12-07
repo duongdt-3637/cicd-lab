@@ -1,9 +1,10 @@
 <script setup>
-// Bảng QA (các dòng đã lọc). Cột Review: hiện khi showReview (bản tiếng Việt), hiện đang khoá – Sprint 2 mới lưu được
+// Bảng QA (các dòng đã lọc). Cột Nguồn có nhãn ID yêu cầu → emit open-req. Cột Review: hiện khi showReview (bản tiếng Việt), hiện đang khoá – Sprint 2 mới lưu được
 import { t } from '../../i18n.js'
 import { fmt } from '../../utils/format.js'
 import StatusPill from '../common/StatusPill.vue'
 import WhereTag from '../common/WhereTag.vue'
+import ReqLinks from './ReqLinks.vue'
 
 const props = defineProps({
   rows: { type: Array, required: true },
@@ -11,6 +12,7 @@ const props = defineProps({
   lang: { type: String, required: true },
   showReview: { type: Boolean, default: true },
 })
+const emit = defineEmits(['open-req'])
 const tr = (key, ...args) => t(props.lang, key, ...args)
 </script>
 
@@ -43,7 +45,10 @@ const tr = (key, ...args) => t(props.lang, key, ...args)
           <td class="where"><WhereTag v-for="w in r.where" :key="w" :value="w" /></td>
           <td class="act" v-html="fmt(r.actual)"></td>
           <td><StatusPill :code="r.status" :label="statusName[r.status]" /></td>
-          <td class="src" v-html="fmt(r.source)"></td>
+          <td class="src">
+            <span v-html="fmt(r.source)"></span>
+            <ReqLinks :ids="r.reqIds" :lang="lang" @open="emit('open-req', $event)" />
+          </td>
           <td class="memo" v-html="fmt(r.memo)"></td>
           <template v-if="showReview">
             <td class="rv"><input type="checkbox" disabled :aria-label="`${tr('colReview')} ${r.no}`" /></td>

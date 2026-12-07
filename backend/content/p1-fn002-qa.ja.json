@@ -68,6 +68,9 @@
       "actual": "4キーすべてをコードで処理",
       "status": "OK",
       "source": "構築仕様書 §10",
+      "reqIds": [
+        "BR-002"
+      ],
       "memo": "",
       "where": [
         "Source code"
@@ -81,6 +84,9 @@
       "actual": "コード通り",
       "status": "OK",
       "source": "構築仕様書 §10",
+      "reqIds": [
+        "BR-002"
+      ],
       "memo": "",
       "where": [
         "Source code"
@@ -94,6 +100,9 @@
       "actual": "「どちらも選択されていない」をログ出力",
       "status": "OK",
       "source": "構築仕様書 §10",
+      "reqIds": [
+        "BR-002"
+      ],
       "memo": "",
       "where": [
         "Source code"
@@ -107,6 +116,9 @@
       "actual": "FISID未指定 → 400。FISIDにデータなし：未テスト",
       "status": "TODO",
       "source": "構築仕様書 §11",
+      "reqIds": [
+        "NF-03"
+      ],
       "memo": "stgで存在しないFISIDを指定してテスト",
       "where": [
         "Source code",
@@ -121,6 +133,9 @@
       "actual": "READMEにイベント例あり。正式なマニュアルは未作成",
       "status": "TODO",
       "source": "構築仕様書 §10",
+      "reqIds": [
+        "IF-003"
+      ],
       "memo": "マニュアルが成果物に含まれるか確認",
       "where": [
         "AWS Console",
@@ -135,6 +150,7 @@
       "actual": "コードは **Oracle** を参照（`OracleDbUtil`）",
       "status": "Pending",
       "source": "構築仕様書 §6",
+      "reqIds": [],
       "memo": "データソースがOracleかMySQLか、JAFIC様に確認（Q7）",
       "where": [
         "Source code"
@@ -148,6 +164,10 @@
       "actual": "サンプル3ファイルとも 1 FISID = 1ファイル",
       "status": "OK",
       "source": "設計 §3.5, Q&A No.10/29",
+      "reqIds": [
+        "OUT-002",
+        "FN2-08"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -163,6 +183,9 @@
       "actual": "一致（例: `fraroms_128104_20261112102510.csv`）",
       "status": "OK",
       "source": "設計 §3.6",
+      "reqIds": [
+        "FN2-09"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -178,6 +201,9 @@
       "actual": "JST",
       "status": "Pending",
       "source": "–",
+      "reqIds": [
+        "FN2-09"
+      ],
       "memo": "JST / UTC のいずれか確認（Q1）",
       "where": [
         "CSV 130609",
@@ -193,6 +219,9 @@
       "actual": "130609、12910：ASCII。128104：非ASCII 6行（Station全角）、UTF-8で出力",
       "status": "OK",
       "source": "docx, Q&A No.9",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "全角の扱いは2-5参照",
       "where": [
         "CSV 130609",
@@ -208,6 +237,9 @@
       "actual": "UTF-8。128104：`Ｓ５…Ｓ１`、`Ｓ2.5`（全角・半角混在）",
       "status": "Pending",
       "source": "Q&A No.9",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "文字コード（UTF-8か）および全角→半角変換の要否を確認（Q2）",
       "where": [
         "CSV 128104"
@@ -221,6 +253,9 @@
       "actual": "3ファイルともLF（CR 0件）",
       "status": "OK",
       "source": "docx",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -236,6 +271,9 @@
       "actual": "カンマ",
       "status": "OK",
       "source": "docx",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -251,6 +289,9 @@
       "actual": "3ファイルとも **なし**。ファイルが `Time(UTC)` から開始",
       "status": "NG",
       "source": "docx, Q&A No.14",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "先頭行を追加するようコード修正",
       "where": [
         "CSV 130609",
@@ -266,6 +307,9 @@
       "actual": "1行目がないため確認不可",
       "status": "TODO",
       "source": "docx",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "3-1修正後に再確認",
       "where": [
         "CSV 130609",
@@ -281,6 +325,9 @@
       "actual": "–",
       "status": "Pending",
       "source": "docx, Q&A No.25",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "スペース・空行の要否を確認（Q3）",
       "where": [
         "CSV 130609",
@@ -296,6 +343,9 @@
       "actual": "順序通り",
       "status": "OK",
       "source": "設計 §3.4, docx",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -311,6 +361,9 @@
       "actual": "`2024-09-02T23:07:00`（`-` あり）",
       "status": "NG",
       "source": "設計 §3.4, Q&A No.22",
+      "reqIds": [
+        "FN2-04"
+      ],
       "memo": "`native.py`（`_utc_iso`）の形式を修正",
       "where": [
         "CSV 130609",
@@ -326,6 +379,9 @@
       "actual": "コードで9時間を減算。DBとの値照合は未実施",
       "status": "TODO",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-04"
+      ],
       "memo": "128104の観測開始年月日/時間とファイルを照合",
       "where": [
         "Source code",
@@ -341,6 +397,9 @@
       "actual": "128104 プロファイル1は `2024-09-02T23:07:00` → DBが2024-09-03 08:07 JSTであれば正しい",
       "status": "TODO",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-04"
+      ],
       "memo": "DBで確認（128104が該当ケース）",
       "where": [
         "CSV 128104",
@@ -355,6 +414,9 @@
       "actual": "形式は正しい（`39.18333,N`）。値はDB未照合",
       "status": "TODO",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-05"
+      ],
       "memo": "開始測点位置＿緯度と照合",
       "where": [
         "CSV 128104",
@@ -369,6 +431,9 @@
       "actual": "形式は正しい（`139.36667,E`）。値はDB未照合",
       "status": "TODO",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-05"
+      ],
       "memo": "開始測点位置＿経度と照合",
       "where": [
         "CSV 128104",
@@ -383,6 +448,10 @@
       "actual": "コード値：`410101`（130609）、`170100`（128104）",
       "status": "NG",
       "source": "設計 §3.4, Q&A No.18",
+      "reqIds": [
+        "FN2-06",
+        "DT-002"
+      ],
       "memo": "DT-002の内容・格納先が未定（Q5）",
       "where": [
         "CSV 130609",
@@ -397,6 +466,10 @@
       "actual": "コード値：`4111`、`1711`",
       "status": "NG",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-06",
+        "DT-002"
+      ],
       "memo": "4-7と同様",
       "where": [
         "CSV 130609",
@@ -411,6 +484,10 @@
       "actual": "コード値、Shipと同一（`1711`）",
       "status": "NG",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-06",
+        "DT-002"
+      ],
       "memo": "4-7と同様",
       "where": [
         "CSV 130609",
@@ -425,6 +502,9 @@
       "actual": "`EH0`（130609）；`Ｓ５`、`Ｓ2.5`（128104）はDB値のまま",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-07"
+      ],
       "memo": "全角は2-5参照",
       "where": [
         "CSV 130609",
@@ -439,6 +519,9 @@
       "actual": "`RINKO-Profiler`、`ASTD152`",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-07"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -453,6 +536,9 @@
       "actual": "12910（12プロファイル）および128104（309/165/320/104/52/46）で一致",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-07"
+      ],
       "memo": "",
       "where": [
         "CSV 12910",
@@ -467,6 +553,9 @@
       "actual": "あり",
       "status": "OK",
       "source": "Q&A No.25",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -482,6 +571,9 @@
       "actual": "なし",
       "status": "Pending",
       "source": "Q&A No.17",
+      "reqIds": [
+        "FN2-03"
+      ],
       "memo": "単位の記載方法を確認（Q4）",
       "where": [
         "CSV 130609",
@@ -497,6 +589,9 @@
       "actual": "あり",
       "status": "OK",
       "source": "docx",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -512,6 +607,9 @@
       "actual": "一致（4-12参照）",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-07"
+      ],
       "memo": "",
       "where": [
         "CSV 12910",
@@ -526,6 +624,9 @@
       "actual": "130609：`0.100`。128104（項目 `Depth_m`）：深度を使用、0.000 → 308.000",
       "status": "OK",
       "source": "設計 §3.2",
+      "reqIds": [
+        "FN2-03"
+      ],
       "memo": "",
       "where": [
         "Source code",
@@ -541,6 +642,9 @@
       "actual": "130609：`26.0970`。128104：t90がNULLのため999.9999（5-13参照）",
       "status": "OK",
       "source": "設計 §3.2",
+      "reqIds": [
+        "FN2-03"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -555,6 +659,9 @@
       "actual": "`30.0400`；128104：~`33.6720`、DB（33.672）と一致",
       "status": "OK",
       "source": "設計 §3.2",
+      "reqIds": [
+        "FN2-03"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -570,6 +677,9 @@
       "actual": "コード出力は `999.9999`",
       "status": "OK",
       "source": "設計 §3.1, Q&A No.24",
+      "reqIds": [
+        "FN2-02"
+      ],
       "memo": "Q&A No.24で値を再検討中（Q6）",
       "where": [
         "Source code",
@@ -584,6 +694,7 @@
       "actual": "コードでは **行をスキップ**（出力しない）",
       "status": "Pending",
       "source": "–",
+      "reqIds": [],
       "memo": "Depth NULLの扱いを確認（Q6）",
       "where": [
         "Source code"
@@ -597,6 +708,7 @@
       "actual": "昇順、逆転なし（128104）",
       "status": "OK",
       "source": "–",
+      "reqIds": [],
       "memo": "",
       "where": [
         "Source code",
@@ -611,6 +723,9 @@
       "actual": "コードで **≥ 2500 m** の点を除外：`_section_points` → `_raw_level_points` が `_is_level`（`< 2500`）を使用。オフライン実行で2500.0、2500.3が除外",
       "status": "NG",
       "source": "設計 FN-001/002",
+      "reqIds": [
+        "FN2-13"
+      ],
       "memo": "FN-001 3-10のテスト時に発見（2026-11-25）。DBに2500 m超の実データあり（例: FISID 105248、深度最大3103 m）→ CSVで末尾約600 m分が欠落。修正方針：CSVには `_LEVEL_LIMIT` を適用しない",
       "where": [
         "Source code"
@@ -624,6 +739,7 @@
       "actual": "130609：0.1、0.2…",
       "status": "OK",
       "source": "設計 FN-002",
+      "reqIds": [],
       "memo": "",
       "where": [
         "CSV 130609"
@@ -637,6 +753,9 @@
       "actual": "仕様通り",
       "status": "OK",
       "source": "docx",
+      "reqIds": [
+        "FN2-08"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -652,6 +771,9 @@
       "actual": "基本IDでソート",
       "status": "OK",
       "source": "設計 §3.5",
+      "reqIds": [
+        "FN2-08"
+      ],
       "memo": "",
       "where": [
         "Source code"
@@ -665,6 +787,9 @@
       "actual": "128104：996/996行でTemperature = 999.9999。DB：t68は996/996件、t90は0件（項目 `Temperature_t68_℃`）",
       "status": "Pending",
       "source": "設計 §3.1, §3.2; DB 2026-11-12",
+      "reqIds": [
+        "FN2-03"
+      ],
       "memo": "コードは設計通りだが、仕様にt68のケースが未記載。JAFIC様に確認：t90がNULLの場合にt68を使用するか；そのまま出力か、t90に換算するか（T90 = T68 / 1.00024）；塩分＿‰も同様。FN-001も同じ課題",
       "where": [
         "CSV 128104",
@@ -679,6 +804,9 @@
       "actual": "128104：ファイル 6 = DB 6",
       "status": "OK",
       "source": "DB 2026-11-12",
+      "reqIds": [
+        "FN2-01"
+      ],
       "memo": "130609（26）、12910（12）はDB未照合",
       "where": [
         "CSV 128104",
@@ -693,6 +821,9 @@
       "actual": "128104：309/165/320/104/52/46、DBと一致",
       "status": "OK",
       "source": "DB 2026-11-12",
+      "reqIds": [
+        "FN2-01"
+      ],
       "memo": "",
       "where": [
         "CSV 128104",
@@ -707,6 +838,9 @@
       "actual": "128104：Salinityのサンプル値は一致。Time、Lat/Lonは未照合",
       "status": "TODO",
       "source": "別紙3 サンプルデータ",
+      "reqIds": [
+        "FN2-01"
+      ],
       "memo": "4-3〜4-6とあわせて確認",
       "where": [
         "CSV 128104",
@@ -721,6 +855,10 @@
       "actual": "コード通り",
       "status": "TODO",
       "source": "構築仕様書 §12",
+      "reqIds": [
+        "FN2-10",
+        "SYS-03"
+      ],
       "memo": "stgのS3で確認",
       "where": [
         "Source code",
@@ -735,6 +873,10 @@
       "actual": "コード通り",
       "status": "TODO",
       "source": "構築仕様書 §12",
+      "reqIds": [
+        "FN2-10",
+        "SYS-03"
+      ],
       "memo": "stgのS3で確認",
       "where": [
         "Source code",
@@ -749,6 +891,9 @@
       "actual": "基本ID順で先頭プロファイルのUTC年を使用",
       "status": "TODO",
       "source": "構築仕様書 §12",
+      "reqIds": [
+        "SYS-04"
+      ],
       "memo": "テスト：最小の基本IDが最も早い観測日ではないケース；1/1 09:00 JST前の観測",
       "where": [
         "Source code",
@@ -763,6 +908,9 @@
       "actual": "年は動的に作成、上限なし。128104（2024）は2024フォルダに格納",
       "status": "TODO",
       "source": "構築仕様書 §12",
+      "reqIds": [
+        "SYS-02"
+      ],
       "memo": "過去データ（2024）の格納先を確認",
       "where": [
         "Source code",
@@ -777,6 +925,9 @@
       "actual": "コード上は `text/csv`",
       "status": "TODO",
       "source": "–",
+      "reqIds": [
+        "FN2-10"
+      ],
       "memo": "S3オブジェクトのメタデータを確認",
       "where": [
         "Source code",
@@ -791,6 +942,9 @@
       "actual": "コードの管理対象外",
       "status": "TODO",
       "source": "構築仕様書 §12, Q&A No.7/20",
+      "reqIds": [
+        "SYS-05"
+      ],
       "memo": "AWS上でTransfer Familyを確認",
       "where": [
         "Transfer Family (SFTP)"
@@ -804,6 +958,10 @@
       "actual": "コードで `LogicalDelition` へコピー + 削除",
       "status": "TODO",
       "source": "設計 §4, Q&A No.21",
+      "reqIds": [
+        "FN2-11",
+        "SYS-06"
+      ],
       "memo": "",
       "where": [
         "Source code",
@@ -818,6 +976,10 @@
       "actual": "`archive` ログ + 「既存ファイル…を移動しました」あり",
       "status": "TODO",
       "source": "設計 §4",
+      "reqIds": [
+        "FN2-11",
+        "SYS-06"
+      ],
       "memo": "",
       "where": [
         "Source code",
@@ -832,6 +994,10 @@
       "actual": "コード確認済み：`<実行時のフォルダ>/<新CSVの年>/` のみ検索 → 別フォルダの旧CSVが残り、FRA側でCSVが2件存在",
       "status": "TODO",
       "source": "設計 §4",
+      "reqIds": [
+        "FN2-11",
+        "SYS-06"
+      ],
       "memo": "不具合の疑いあり、優先してテスト。図解・再現手順：タブ **8-3 再実行の不具合**",
       "where": [
         "Source code",
@@ -846,6 +1012,10 @@
       "actual": "コードは新ファイルの年でのみアーカイブ → ファイル残存の疑い",
       "status": "TODO",
       "source": "設計 §4",
+      "reqIds": [
+        "FN2-11",
+        "SYS-06"
+      ],
       "memo": "不具合の疑いあり、優先してテスト",
       "where": [
         "Source code",
@@ -860,6 +1030,7 @@
       "actual": "`_{FISID}_` / `_{FISID}.` で照合",
       "status": "TODO",
       "source": "–",
+      "reqIds": [],
       "memo": "",
       "where": [
         "Source code",
@@ -874,6 +1045,9 @@
       "actual": "`log_deliver` あり（start, query, csv_built, s3_put, end）",
       "status": "TODO",
       "source": "構築仕様書 §11",
+      "reqIds": [
+        "NF-03"
+      ],
       "memo": "CloudWatchで確認",
       "where": [
         "Source code",
@@ -888,6 +1062,9 @@
       "actual": "`s3_put_failed`、`archive_failed` あり。DBエラーは未テスト",
       "status": "TODO",
       "source": "構築仕様書 §11",
+      "reqIds": [
+        "NF-03"
+      ],
       "memo": "",
       "where": [
         "Source code",
@@ -902,6 +1079,9 @@
       "actual": "IaCに未定義",
       "status": "TODO",
       "source": "構築仕様書 §11",
+      "reqIds": [
+        "NF-04"
+      ],
       "memo": "AWS上で確認",
       "where": [
         "CloudWatch"
@@ -915,6 +1095,7 @@
       "actual": "–",
       "status": "TODO",
       "source": "構築仕様書 §13",
+      "reqIds": [],
       "memo": "AWS上で確認",
       "where": [
         "IAM"
@@ -928,6 +1109,9 @@
       "actual": "–",
       "status": "TODO",
       "source": "–",
+      "reqIds": [
+        "NF-02"
+      ],
       "memo": "",
       "where": [
         "Lambda stg",

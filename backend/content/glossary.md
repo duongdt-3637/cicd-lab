@@ -53,3 +53,17 @@ Sửa bản tiếng Việt xong thì nhờ Claude: "dịch lại `<file>.vi.json
 | Màn hình gọi | 呼び出し画面 |
 | Ý nghĩa | 概要 |
 | Lưu ý | 注意事項 |
+| Danh sách yêu cầu | 要件一覧 |
+| Yêu cầu | 要件 |
+| Nhóm | 分類 |
+| Hiện trạng | 現状 |
+| Việc còn lại / cần chốt | 残作業 / 確認事項 |
+| Trạng thái Đáp ứng | 対応済 |
+| Trạng thái Chưa đáp ứng | 未対応 |
+| Trạng thái Chờ chốt | 確認待ち |
+| Trạng thái Chưa xác nhận | 未確認 |
+| Chung (cột FN) | 共通 |
+| Test bổ sung | 追加テスト |
+| Nghiệp vụ & chức năng | 業務・機能 |
+| Giao tiếp, dữ liệu & cấu hình | インターフェース・データ・設定 |
+| Phi chức năng & hạ tầng | 非機能・インフラ |

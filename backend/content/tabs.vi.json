@@ -4,8 +4,16 @@
       "id": "P1",
       "label": "Phase01",
       "name": "TESAC・FRAROMS",
-      "desc": "QA FN-001 / FN-002",
+      "desc": "要件一覧 · QA FN-001 / FN-002",
       "tabs": [
+        {
+          "docId": "p1-requirements",
+          "code": null,
+          "badge": null,
+          "label": "要件一覧",
+          "sub": null,
+          "type": "req"
+        },
         {
           "docId": "p1-fn001-qa",
           "code": "FN-001",

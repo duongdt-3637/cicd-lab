@@ -5,7 +5,8 @@ import pytest
 from api.common.docs import CONTENT_DIR, LANGS, load_docs
 from lambda_function import lambda_handler
 
-QA_ROW_KEYS = {"no", "type", "check", "expected", "actual", "status", "source", "memo", "where"}
+QA_ROW_KEYS = {"no", "type", "check", "expected", "actual", "status", "source", "reqIds", "memo", "where"}
+REQ_ROW_KEYS = {"id", "group", "requirement", "source", "fn", "status", "current", "qa", "todo"}
 STATUS_CODES = {"OK", "NG", "Pending", "TODO"}
 
 
@@ -22,7 +23,7 @@ def test_docs_api_returns_tabs_and_docs(lang):
     assert status == 200
     assert body["lang"] == lang
     assert [p["id"] for p in body["phases"]] == ["P1", "P2"]
-    assert set(body["docs"]) == {"p1-fn001-qa", "p1-fn002-qa", "p2-api-list"}
+    assert set(body["docs"]) == {"p1-requirements", "p1-fn001-qa", "p1-fn002-qa", "p2-api-list"}
     assert all(doc["lang"] == lang for doc in body["docs"].values())
 
 
@@ -67,6 +68,36 @@ def test_qa_docs_are_valid(lang):
 
 
 @pytest.mark.parametrize("lang", LANGS)
+def test_req_docs_are_valid(lang):
+    for doc in load_docs(lang)["docs"].values():
+        if doc["type"] != "req":
+            continue
+        assert {s["code"] for s in doc["statuses"]} == STATUS_CODES
+        group_ids = {g["id"] for g in doc["groups"]}
+        ids = [r["id"] for r in doc["rows"]]
+        assert len(ids) == len(set(ids)), f"{doc['docId']}: ID bị trùng"
+        for row in doc["rows"]:
+            assert set(row) == REQ_ROW_KEYS, f"{doc['docId']} {row['id']}: sai key"
+            assert row["status"] in STATUS_CODES, f"{doc['docId']} {row['id']}: status lạ {row['status']}"
+            assert row["group"] in group_ids, f"{doc['docId']} {row['id']}: nhóm lạ {row['group']}"
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_qa_req_ids_exist(lang):
+    """Nhãn yêu cầu ở tab QA phải trỏ tới ID có thật trong tab 要件一覧 cùng Phase."""
+    data = load_docs(lang)
+    for phase in data["phases"]:
+        docs = [data["docs"][t["docId"]] for t in phase["tabs"]]
+        req_ids = {r["id"] for d in docs if d["type"] == "req" for r in d["rows"]}
+        for doc in docs:
+            if doc["type"] != "qa":
+                continue
+            for row in doc["rows"]:
+                unknown = set(row["reqIds"]) - req_ids
+                assert not unknown, f"{doc['docId']} {row['no']}: không có yêu cầu {unknown}"
+
+
+@pytest.mark.parametrize("lang", LANGS)
 def test_html_docs_have_html(lang):
     for doc in load_docs(lang)["docs"].values():
         if doc["type"] == "html":
@@ -81,7 +112,12 @@ def test_ja_matches_vi():
     ]
     for doc_id, vi_doc in vi["docs"].items():
         ja_doc = ja["docs"][doc_id]
-        if vi_doc["type"] != "qa":
+        if vi_doc["type"] == "qa":
+            keys = ("no", "status", "where", "reqIds")
+        elif vi_doc["type"] == "req":
+            keys = ("id", "status", "group")
+            assert [g["id"] for g in vi_doc["groups"]] == [g["id"] for g in ja_doc["groups"]]
+        else:
             continue
-        pick = [(r["no"], r["status"], r["where"]) for r in vi_doc["rows"]]
-        assert pick == [(r["no"], r["status"], r["where"]) for r in ja_doc["rows"]], f"{doc_id}: vi / ja lệch nhau"
+        pick = [[r[k] for k in keys] for r in vi_doc["rows"]]
+        assert pick == [[r[k] for k in keys] for r in ja_doc["rows"]], f"{doc_id}: vi / ja lệch nhau"

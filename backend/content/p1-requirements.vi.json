@@ -1,0 +1,577 @@
+{
+  "docId": "p1-requirements",
+  "phase": "P1",
+  "type": "req",
+  "title": "Danh sách yêu cầu Phase01 (要件一覧)",
+  "info": [
+    {
+      "label": "Phạm vi",
+      "html": "Fresco2の水産研究・教育機構システム連携機能: FN-001 TESAC通報, FN-002 FRAROMS送信"
+    },
+    {
+      "label": "Nguồn",
+      "html": "別紙3 構築仕様書 (Ver.1.0, 2026-09-02), 別紙4 FN-001 機能設計書 (2026-08-26), 別紙5 FN-002 機能設計書 (2026-09-26), 新FRESCOデータ受け渡し方法案 docx"
+    },
+    {
+      "label": "Cách đọc",
+      "html": "Mỗi dòng là một yêu cầu trong tài liệu. Cột <b>Trạng thái</b> và <b>Hiện trạng</b> lấy từ code hiện tại và kết quả ở tab QA; cột <b>QA</b> trỏ tới mục kiểm chứng chi tiết (vd <code>F1 3-10</code> = tab FN-001 mục 3-10)."
+    },
+    {
+      "label": "Ngày cập nhật",
+      "html": "2026-12-07"
+    }
+  ],
+  "statuses": [
+    {
+      "code": "OK",
+      "name": "Đáp ứng",
+      "desc": "Code đã làm đúng yêu cầu."
+    },
+    {
+      "code": "NG",
+      "name": "Chưa đáp ứng",
+      "desc": "Thiếu hoặc sai, cần sửa / làm thêm."
+    },
+    {
+      "code": "Pending",
+      "name": "Chờ chốt",
+      "desc": "Yêu cầu chưa rõ, chờ JAFIC."
+    },
+    {
+      "code": "TODO",
+      "name": "Chưa xác nhận",
+      "desc": "Đã làm nhưng chưa kiểm chứng trên môi trường thật, hoặc là việc hạ tầng chưa kiểm tra."
+    }
+  ],
+  "groups": [
+    {
+      "id": "G1",
+      "name": "1. Nghiệp vụ & chức năng (構築仕様書)"
+    },
+    {
+      "id": "G2",
+      "name": "2. Giao tiếp, dữ liệu & cấu hình (構築仕様書)"
+    },
+    {
+      "id": "G3",
+      "name": "3. Phi chức năng & hạ tầng (構築仕様書)"
+    },
+    {
+      "id": "G4",
+      "name": "4. FN-001 TESAC通報 (機能設計書)"
+    },
+    {
+      "id": "G5",
+      "name": "5. FN-002 FRAROMS送信 (機能設計書)"
+    }
+  ],
+  "rows": [
+    {
+      "id": "BR-001",
+      "group": "G1",
+      "requirement": "Gửi dữ liệu TESAC tới 気象庁 khi đăng ký dữ liệu Fresco2",
+      "source": "構築仕様書 §5",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "Đã tạo Input/TESAC và gửi mail theo từng 基本ID. Nội dung thân mail và cách gửi (SES/SMTP) còn chờ chốt",
+      "qa": "F1 1-1, 4-3, 4-5",
+      "todo": "Xem FN1-13 ~ FN1-17"
+    },
+    {
+      "id": "BR-002",
+      "group": "G1",
+      "requirement": "Gửi dữ liệu tới FRAROMS của 水産研究・教育機構 khi đăng ký dữ liệu Fresco2",
+      "source": "構築仕様書 §5",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "CSV đã ghi lên S3. Còn lỗi format (dòng `NumberOfProfiles`, Time(UTC)) và chưa có SFTP",
+      "qa": "F2 3-1, 4-2, 7-6",
+      "todo": "Xem FN2-04, FN2-12, SYS-05"
+    },
+    {
+      "id": "OUT-001",
+      "group": "G1",
+      "requirement": "Output TESAC: TXT, 1 quan trắc (基本ID) = 1 file, trích điểm đặc trưng bằng `tesac.c`",
+      "source": "構築仕様書 §8",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "Tách file theo 基本ID, gọi binary `tesac`",
+      "qa": "F1 2-1, 3-13",
+      "todo": ""
+    },
+    {
+      "id": "OUT-002",
+      "group": "G1",
+      "requirement": "Output FRAROMS: CSV, 1 FISID nhiều quan trắc gộp 1 file",
+      "source": "構築仕様書 §8",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "1 FISID = 1 file ở cả 3 file mẫu",
+      "qa": "F2 2-1",
+      "todo": ""
+    },
+    {
+      "id": "IF-003",
+      "group": "G2",
+      "requirement": "Có tài liệu hướng dẫn gọi Lambda từ AWS Console",
+      "source": "構築仕様書 §10",
+      "fn": "Chung",
+      "status": "NG",
+      "current": "README có ví dụ event; chưa có manual chính thức",
+      "qa": "F2 1-5",
+      "todo": "Viết 取扱説明書"
+    },
+    {
+      "id": "DT-002",
+      "group": "G2",
+      "requirement": "Master: tên tiếng Anh của tổ chức, số IMO / call sign của tàu (lưu DB hay JSON: trao đổi)",
+      "source": "構築仕様書 §9",
+      "fn": "FN-001, FN-002",
+      "status": "NG",
+      "current": "Chưa có master. CSV ghi mã số cho Institution/Ship/CallSign; TESAC ghi `SHIP XXXX`, `INST_XCTD` cố định",
+      "qa": "F1 3-1, 3-2; F2 4-7 ~ 4-9",
+      "todo": "Khách cung cấp CSV master trên S3 (đường dẫn cấu hình được); tạm dùng dummy"
+    },
+    {
+      "id": "DT-003",
+      "group": "G2",
+      "requirement": "Cấu hình (nơi gửi TESAC…) để ở file cấu hình, đổi được; khi phát triển không gửi tới production",
+      "source": "構築仕様書 §9",
+      "fn": "FN-001",
+      "status": "TODO",
+      "current": "Biến môi trường `ADMIN_MAIL`, `TESAC_MAIL_TO`",
+      "qa": "F1 4-6, 4-7",
+      "todo": "Kiểm tra giá trị trên Lambda stg/prd trước mỗi lần test"
+    },
+    {
+      "id": "NF-02",
+      "group": "G3",
+      "requirement": "Hiệu năng theo 別紙1 要件定義書 §3.4",
+      "source": "構築仕様書 §11",
+      "fn": "Chung",
+      "status": "TODO",
+      "current": "Timeout 60 giây",
+      "qa": "F2 9-5",
+      "todo": "Đo với FISID lớn nhất"
+    },
+    {
+      "id": "NF-03",
+      "group": "G3",
+      "requirement": "Xác thực bằng IAM user; log kiểm toán lưu CloudWatch; có log thao tác và log lỗi ghi rõ nội dung exception",
+      "source": "構築仕様書 §11",
+      "fn": "Chung",
+      "status": "TODO",
+      "current": "Có log thao tác (`log_deliver`) và log lỗi",
+      "qa": "F2 9-1, 9-2",
+      "todo": "Xác nhận trên CloudWatch"
+    },
+    {
+      "id": "NF-04",
+      "group": "G3",
+      "requirement": "Thiết lập monitoring Lambda trên CloudWatch",
+      "source": "構築仕様書 §11",
+      "fn": "Chung",
+      "status": "NG",
+      "current": "Không có alarm trong `template.yaml`",
+      "qa": "F2 9-3",
+      "todo": "Thêm alarm (lỗi, thời gian chạy)"
+    },
+    {
+      "id": "SYS-01",
+      "group": "G3",
+      "requirement": "Đặt trong hệ thống Fresco đang phát triển (別紙2)",
+      "source": "構築仕様書 §12",
+      "fn": "Chung",
+      "status": "NG",
+      "current": "Đang chạy ở account 現行 `111111111111`. Account 新システム（検証系） là `222222222222`",
+      "qa": "–",
+      "todo": "Deploy lên 検証系"
+    },
+    {
+      "id": "SYS-02",
+      "group": "G3",
+      "requirement": "Thư mục theo năm 2026–2031 (5 năm) cho `JustFRAROMS`, `hasTesacFRAROMS`, `JustTesac`",
+      "source": "構築仕様書 §12",
+      "fn": "Chung",
+      "status": "TODO",
+      "current": "Code tạo thư mục theo năm khi ghi file, không tạo sẵn",
+      "qa": "F2 7-4",
+      "todo": "Chốt có cần tạo sẵn thư mục rỗng không"
+    },
+    {
+      "id": "SYS-03",
+      "group": "G3",
+      "requirement": "Phân thư mục: tesac+ & FRAROMS+ → `hasTesacFRAROMS`; chỉ FRAROMS → `JustFRAROMS`; chỉ tesac → `JustTesac`; mọi TESAC → `Tesac/`",
+      "source": "構築仕様書 §12",
+      "fn": "FN-001, FN-002",
+      "status": "TODO",
+      "current": "Đúng theo code. `Tesac/` đang ở root, spec vẽ dưới `FRAROMS/`",
+      "qa": "F1 4-1; F2 7-1, 7-2",
+      "todo": "Xác nhận trên S3; chốt vị trí `Tesac/`"
+    },
+    {
+      "id": "SYS-04",
+      "group": "G3",
+      "requirement": "Năm của thư mục = năm của ngày quan trắc đầu tiên trong FISID",
+      "source": "構築仕様書 §12",
+      "fn": "FN-002",
+      "status": "TODO",
+      "current": "Lấy năm UTC của profile đầu theo 基本ID",
+      "qa": "F2 7-3",
+      "todo": "Test case 基本ID nhỏ nhất không phải ngày sớm nhất"
+    },
+    {
+      "id": "SYS-05",
+      "group": "G3",
+      "requirement": "Dựng SFTP site trên S3 trong account AWS được chỉ định",
+      "source": "構築仕様書 §12",
+      "fn": "Chung",
+      "status": "NG",
+      "current": "Chưa có Transfer Family (server, user, key) trong IaC",
+      "qa": "F1 4-2; F2 7-6",
+      "todo": "Dựng ở 検証系; chốt thư mục FRA được thấy (`LogicalDelition`?)"
+    },
+    {
+      "id": "SYS-06",
+      "group": "G3",
+      "requirement": "Sửa dữ liệu theo FISID: chuyển file cũ sang thư mục xóa logic (`LogicalDelition`)",
+      "source": "構築仕様書 §12",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "Có copy + delete. Lỗi: đổi checkbox khi chạy lại thì CSV cũ ở thư mục kia bị sót",
+      "qa": "F2 8-1 ~ 8-4; tab Bug 8-3",
+      "todo": "Chờ lead xác nhận hướng sửa"
+    },
+    {
+      "id": "FN1-01",
+      "group": "G4",
+      "requirement": "Tạo Input file theo từng FISID + 基本ID, chuyển sang TESAC bằng `tesac.c`",
+      "source": "FN-001 §1",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "`_input_file_records` → binary `tesac`",
+      "qa": "F1 1-1, 2-1",
+      "todo": ""
+    },
+    {
+      "id": "FN1-02",
+      "group": "G4",
+      "requirement": "Nhiệt độ / độ muối NULL → `-999`",
+      "source": "FN-001 §3.1",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "`_fmt_obs` ra `-999`",
+      "qa": "F1 3-8",
+      "todo": "Dữ liệu chỉ có t68: xem F1 3-9"
+    },
+    {
+      "id": "FN1-03",
+      "group": "G4",
+      "requirement": "Chỉ lấy dữ liệu tới 2500 m (`NMAX = 2500`)",
+      "source": "FN-001 §3.1",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "`_LEVEL_LIMIT = 2500`",
+      "qa": "F1 3-12",
+      "todo": ""
+    },
+    {
+      "id": "FN1-04",
+      "group": "G4",
+      "requirement": "Độ sâu: 圧力 nếu `Pressure_kPa`, ngược lại 深度; làm tròn về m",
+      "source": "FN-001 §3.2",
+      "fn": "FN-001",
+      "status": "NG",
+      "current": "Nhánh 圧力 không gom về mỗi mét",
+      "qa": "F1 3-10; tab Bug 3-10",
+      "todo": "Sửa `native.py`; chốt đơn vị 圧力 (kPa / dbar)"
+    },
+    {
+      "id": "FN1-05",
+      "group": "G4",
+      "requirement": "DATE / TIME: 観測開始年月日 + 時間 (JST) đổi sang UTC",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "Khớp DB với 3 mẫu",
+      "qa": "F1 3-5",
+      "todo": ""
+    },
+    {
+      "id": "FN1-06",
+      "group": "G4",
+      "requirement": "LAT / LON: `DDD.MMSS` → `DDD MM.MMM`",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "Khớp CSV 12910",
+      "qa": "F1 3-6",
+      "todo": ""
+    },
+    {
+      "id": "FN1-07",
+      "group": "G4",
+      "requirement": "DATA_NUM = số điểm nông hơn 2500 m; DEPTH = 海底深度, NULL thì bỏ",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "NG",
+      "current": "DATA_NUM đúng; **không có DEPTH** (không SELECT 海底深度)",
+      "qa": "F1 3-4, 3-7",
+      "todo": "Thêm 海底深度 vào SQL và Input file"
+    },
+    {
+      "id": "FN1-08",
+      "group": "G4",
+      "requirement": "SHIP = call sign (tối đa 5 ký tự), INST = mã máy đo, lấy từ DT-002",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "NG",
+      "current": "Cố định `XXXX`, `INST_XCTD`",
+      "qa": "F1 3-1, 3-2",
+      "todo": "Chờ DT-002"
+    },
+    {
+      "id": "FN1-09",
+      "group": "G4",
+      "requirement": "FACT_S (hệ số độ muối) = 1",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "`FACTS 1`",
+      "qa": "F1 3-3",
+      "todo": ""
+    },
+    {
+      "id": "FN1-10",
+      "group": "G4",
+      "requirement": "Tên file `input_{FISID}_{基本ID}_{YYYYMMDDHHMMSS}.txt`, output đổi `input` → `tesac`",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "Đúng format; timestamp đang theo JST",
+      "qa": "F1 2-2 ~ 2-4",
+      "todo": "Chốt JST hay UTC"
+    },
+    {
+      "id": "FN1-11",
+      "group": "G4",
+      "requirement": "Dữ liệu không theo bước 1 m (vd 10cm): mỗi mét lấy giá trị gần nhất",
+      "source": "FN-001 §3.5",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "Nhánh 深度 đúng. FISID 105248 chứa cả lượt xuống và lượt lên → mỗi mét ghi 2 lần",
+      "qa": "F1 3-11, 3-14",
+      "todo": "Hỏi JAFIC: chỉ dùng lượt xuống?"
+    },
+    {
+      "id": "FN1-12",
+      "group": "G4",
+      "requirement": "Lưu Input + TESAC lên S3 thư mục `Tesac/`; FRA truy cập được qua SFTP",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "TODO",
+      "current": "Ghi `Tesac/` (và `JustTesac/` khi chỉ có TESAC)",
+      "qa": "F1 4-1, 4-2",
+      "todo": "Phụ thuộc SYS-05"
+    },
+    {
+      "id": "FN1-13",
+      "group": "G4",
+      "requirement": "Gửi mail tới 気象庁: 1 mail / 基本ID, thân mail = nội dung TESAC file, tiêu đề = tên file bỏ đuôi",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "1 mail / file; tiêu đề đúng theo code; **thân mail là `TESAC_MAIL_CONTENT`**, nội dung TESAC chỉ ở file đính kèm",
+      "qa": "F1 4-3 ~ 4-5",
+      "todo": "Đưa nội dung TESAC vào thân mail"
+    },
+    {
+      "id": "FN1-14",
+      "group": "G4",
+      "requirement": "Không gửi tới `kaikyou1@climar.kishou.go.jp` khi chưa có chỉ thị JAFIC; khi phát triển gửi tới địa chỉ test",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "TODO",
+      "current": "Phụ thuộc `TESAC_MAIL_TO`",
+      "qa": "F1 4-7",
+      "todo": "Kiểm tra mỗi môi trường"
+    },
+    {
+      "id": "FN1-15",
+      "group": "G4",
+      "requirement": "Gửi mail bằng dịch vụ AWS (khi chưa có hạ tầng thì dùng mail server của Sun* / JAFIC)",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "Gửi qua SMTP (`smtplib`)",
+      "qa": "F1 4-8",
+      "todo": "Chốt SES hay SMTP ở 検証系"
+    },
+    {
+      "id": "FN1-16",
+      "group": "G4",
+      "requirement": "Lưu được nội dung mail đã gửi bằng chức năng AWS",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "Chỉ log tiêu đề, người nhận",
+      "qa": "F1 4-9",
+      "todo": "Hỏi: file trên S3 + log có đủ không"
+    },
+    {
+      "id": "FN1-17",
+      "group": "G4",
+      "requirement": "Tiêu đề / nội dung mail chính thức: chốt với 気象庁 rồi bổ sung vào spec",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "Chưa có",
+      "qa": "F1 4-10",
+      "todo": "Chờ JAFIC"
+    },
+    {
+      "id": "FN2-01",
+      "group": "G5",
+      "requirement": "Dữ liệu lấy giống FN-001 (登録管理, 測点観測＿基本 / 項目 / データ)",
+      "source": "FN-002 §1",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "Dùng chung query",
+      "qa": "–",
+      "todo": ""
+    },
+    {
+      "id": "FN2-02",
+      "group": "G5",
+      "requirement": "Nhiệt độ / độ muối NULL → `999.9999`",
+      "source": "FN-002 §3.1",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "Đúng",
+      "qa": "F2 5-6",
+      "todo": "Depth NULL chưa định nghĩa (F2 5-7)"
+    },
+    {
+      "id": "FN2-03",
+      "group": "G5",
+      "requirement": "Temp, Sal `Number(7,4)`, Depth `Number(5,3)`; Depth từ 圧力 / 深度 như FN-001",
+      "source": "FN-002 §3.2",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "Đúng số chữ số thập phân",
+      "qa": "F2 5-3 ~ 5-5",
+      "todo": "Dữ liệu chỉ có t68: xem F2 5-13"
+    },
+    {
+      "id": "FN2-04",
+      "group": "G5",
+      "requirement": "Time(UTC) dạng `YYYYMMDDTHH:mm:SS` (vd `20231121T01:57:17`)",
+      "source": "FN-002 §3.4",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "Đang ra `2024-09-02T23:07:00`",
+      "qa": "F2 4-2",
+      "todo": "Sửa `_utc_iso`"
+    },
+    {
+      "id": "FN2-05",
+      "group": "G5",
+      "requirement": "Latitude / Longitude dạng độ thập phân 5 chữ số: DD + MM/60 + SS/3600",
+      "source": "FN-002 §3.4",
+      "fn": "FN-002",
+      "status": "TODO",
+      "current": "Format đúng; giá trị chưa đối chiếu DB",
+      "qa": "F2 4-5, 4-6",
+      "todo": ""
+    },
+    {
+      "id": "FN2-06",
+      "group": "G5",
+      "requirement": "Institution, Ship, CallSign lấy từ DT-002",
+      "source": "FN-002 §3.4",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "Đang ghi mã số",
+      "qa": "F2 4-7 ~ 4-9",
+      "todo": "Chờ DT-002"
+    },
+    {
+      "id": "FN2-07",
+      "group": "G5",
+      "requirement": "Station = 観測点番号, Instrument = 測器名, NumberOfLevels = số dòng của 基本ID",
+      "source": "FN-002 §3.4",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "Đúng",
+      "qa": "F2 4-10 ~ 4-12",
+      "todo": "Station toàn giác: chốt encoding (F2 2-5)"
+    },
+    {
+      "id": "FN2-08",
+      "group": "G5",
+      "requirement": "1 file / FISID, các profile nối theo thứ tự 基本ID",
+      "source": "FN-002 §3.5",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "Đúng",
+      "qa": "F2 2-1, 5-12",
+      "todo": ""
+    },
+    {
+      "id": "FN2-09",
+      "group": "G5",
+      "requirement": "Tên file `fraroms_{FISID}_{YYYYMMDDHHMMSS}.csv`",
+      "source": "FN-002 §3.6",
+      "fn": "FN-002",
+      "status": "Pending",
+      "current": "Đúng format; timestamp theo JST",
+      "qa": "F2 2-2, 2-3",
+      "todo": "Chốt JST hay UTC"
+    },
+    {
+      "id": "FN2-10",
+      "group": "G5",
+      "requirement": "Lưu theo cấu trúc thư mục của 構築仕様書",
+      "source": "FN-002 §3",
+      "fn": "FN-002",
+      "status": "TODO",
+      "current": "Xem SYS-02 ~ SYS-04",
+      "qa": "F2 7-1 ~ 7-5",
+      "todo": ""
+    },
+    {
+      "id": "FN2-11",
+      "group": "G5",
+      "requirement": "Sửa dữ liệu: có CSV cùng FISID trong cùng thư mục thì xóa logic rồi thêm mới; ghi log tên file",
+      "source": "FN-002 §4",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "Làm đúng trong cùng thư mục; sót khi đổi checkbox / đổi năm",
+      "qa": "F2 8-1 ~ 8-4",
+      "todo": "Như SYS-06"
+    },
+    {
+      "id": "FN2-12",
+      "group": "G5",
+      "requirement": "Định dạng theo docx: dòng đầu `NumberOfProfiles,N`; ASCII; LF; phân cách dấu phẩy",
+      "source": "FN-002 §5, docx",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "**Thiếu dòng `NumberOfProfiles`**; ASCII / LF / dấu phẩy đúng",
+      "qa": "F2 2-4 ~ 2-7, 3-1 ~ 3-3",
+      "todo": "Thêm dòng đầu; chốt dấu cách và dòng trống"
+    },
+    {
+      "id": "FN2-13",
+      "group": "G5",
+      "requirement": "Không giới hạn độ sâu ở CSV (2500 m chỉ áp dụng TESAC)",
+      "source": "FN-001/002",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "CSV bỏ điểm ≥ 2500 m",
+      "qa": "F2 5-9",
+      "todo": "CSV không áp `_LEVEL_LIMIT`"
+    }
+  ],
+  "lang": "vi"
+}

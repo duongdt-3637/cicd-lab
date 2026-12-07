@@ -114,6 +114,12 @@ Ký hiệu: `[ ]` chưa làm · `[x]` xong · 👤 bạn làm · 🤖 Claude là
 > `services/` gọi backend · `composables/` logic (useDocs, useTabNav, useQaFilters) · `utils/` (format, exportHtml) · `styles/` (tokens, base)
 > `components/layout/` (AppToolbar, PhaseNav, TabNav) · `components/qa/` (QaTableView, InfoTable, StatusSummary, QaFilterBar, QaTable) · `components/api/` (ApiListView) · `components/common/` (StatusPill, WhereTag)
 - [x] 🤖 Tách code + kiểm tra local (build, chụp màn hình vi / ja / API List, bấm export thật + lọc trên file export)
+- [x] 👤 Xem local → commit + push
+
+### Sprint 1.6 – Tab 要件一覧 (mockup 20261207)
+> Dữ liệu `p1-requirements.{vi,ja}.json` (46 yêu cầu, type `req`) · `reqIds` ở mỗi dòng QA · account ID ở SYS-01 đã mask
+> FE `components/req/` (ReqTableView, ReqFilterBar, ReqTable) + `composables/useReqFilters.js` · `qa/ReqLinks.vue` (nhãn ID → mở tab 要件一覧)
+- [x] 🤖 Dữ liệu + dịch ja (glossary) + test (ID hợp lệ, reqIds tồn tại, vi/ja khớp) + FE + kiểm tra local (vi / ja, lọc, bấm nhãn, export)
 - [ ] 👤 Xem local → commit + push
 
 ### Sprint 2 – Lưu review (DynamoDB)

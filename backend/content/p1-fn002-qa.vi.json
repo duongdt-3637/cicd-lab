@@ -68,6 +68,9 @@
       "actual": "Code xử lý đủ 4 key",
       "status": "OK",
       "source": "構築仕様書 §10",
+      "reqIds": [
+        "BR-002"
+      ],
       "memo": "",
       "where": [
         "Source code"
@@ -81,6 +84,9 @@
       "actual": "Đúng theo code",
       "status": "OK",
       "source": "構築仕様書 §10",
+      "reqIds": [
+        "BR-002"
+      ],
       "memo": "",
       "where": [
         "Source code"
@@ -94,6 +100,9 @@
       "actual": "Ghi log 「どちらも選択されていない」",
       "status": "OK",
       "source": "構築仕様書 §10",
+      "reqIds": [
+        "BR-002"
+      ],
       "memo": "",
       "where": [
         "Source code"
@@ -107,6 +116,9 @@
       "actual": "Thiếu FISID → 400. FISID không có dữ liệu: chưa test",
       "status": "TODO",
       "source": "構築仕様書 §11",
+      "reqIds": [
+        "NF-03"
+      ],
       "memo": "Test với FISID không tồn tại trên stg",
       "where": [
         "Source code",
@@ -121,6 +133,9 @@
       "actual": "README có ví dụ event. Manual chính thức chưa có",
       "status": "TODO",
       "source": "構築仕様書 §10",
+      "reqIds": [
+        "IF-003"
+      ],
       "memo": "Xác nhận manual có phải deliverable không",
       "where": [
         "AWS Console",
@@ -135,6 +150,7 @@
       "actual": "Code đọc **Oracle** (`OracleDbUtil`)",
       "status": "Pending",
       "source": "構築仕様書 §6",
+      "reqIds": [],
       "memo": "Chốt với JAFIC: nguồn là Oracle hay MySQL (Q7)",
       "where": [
         "Source code"
@@ -148,6 +164,10 @@
       "actual": "Cả 3 file mẫu: 1 FISID = 1 file",
       "status": "OK",
       "source": "設計 §3.5, Q&A No.10/29",
+      "reqIds": [
+        "OUT-002",
+        "FN2-08"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -163,6 +183,9 @@
       "actual": "Đúng, vd `fraroms_128104_20261112102510.csv`",
       "status": "OK",
       "source": "設計 §3.6",
+      "reqIds": [
+        "FN2-09"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -178,6 +201,9 @@
       "actual": "JST",
       "status": "Pending",
       "source": "–",
+      "reqIds": [
+        "FN2-09"
+      ],
       "memo": "Chốt JST hay UTC (Q1)",
       "where": [
         "CSV 130609",
@@ -193,6 +219,9 @@
       "actual": "130609, 12910: ASCII. 128104: 6 dòng non-ASCII (Station toàn giác), ghi UTF-8",
       "status": "OK",
       "source": "docx, Q&A No.9",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "Trường hợp toàn giác xem 2-5",
       "where": [
         "CSV 130609",
@@ -208,6 +237,9 @@
       "actual": "UTF-8. 128104: `Ｓ５…Ｓ１`, `Ｓ2.5` (trộn toàn/bán giác)",
       "status": "Pending",
       "source": "Q&A No.9",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "Chốt encoding (UTF-8?) và có chuyển toàn giác → bán giác không (Q2)",
       "where": [
         "CSV 128104"
@@ -221,6 +253,9 @@
       "actual": "LF (0 CR) ở cả 3 file",
       "status": "OK",
       "source": "docx",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -236,6 +271,9 @@
       "actual": "Dấu phẩy",
       "status": "OK",
       "source": "docx",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -251,6 +289,9 @@
       "actual": "**Không có** ở cả 3 file, file bắt đầu bằng `Time(UTC)`",
       "status": "NG",
       "source": "docx, Q&A No.14",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "Sửa code thêm dòng đầu",
       "where": [
         "CSV 130609",
@@ -266,6 +307,9 @@
       "actual": "Không kiểm tra được do thiếu dòng 1",
       "status": "TODO",
       "source": "docx",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "Kiểm tra lại sau khi sửa 3-1",
       "where": [
         "CSV 130609",
@@ -281,6 +325,9 @@
       "actual": "–",
       "status": "Pending",
       "source": "docx, Q&A No.25",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "Chốt có dấu cách / dòng trống hay không (Q3)",
       "where": [
         "CSV 130609",
@@ -296,6 +343,9 @@
       "actual": "Đúng thứ tự",
       "status": "OK",
       "source": "設計 §3.4, docx",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -311,6 +361,9 @@
       "actual": "`2024-09-02T23:07:00` (có dấu `-`)",
       "status": "NG",
       "source": "設計 §3.4, Q&A No.22",
+      "reqIds": [
+        "FN2-04"
+      ],
       "memo": "Sửa format trong `native.py` (`_utc_iso`)",
       "where": [
         "CSV 130609",
@@ -326,6 +379,9 @@
       "actual": "Code có trừ 9h. Chưa đối chiếu giá trị với DB",
       "status": "TODO",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-04"
+      ],
       "memo": "So 観測開始年月日/時間 của 128104 với file",
       "where": [
         "Source code",
@@ -341,6 +397,9 @@
       "actual": "128104 profile 1 ra `2024-09-02T23:07:00` → nếu DB là 2024-09-03 08:07 JST thì đúng",
       "status": "TODO",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-04"
+      ],
       "memo": "Xác nhận bằng DB (128104 là case phù hợp)",
       "where": [
         "CSV 128104",
@@ -355,6 +414,9 @@
       "actual": "Format đúng (`39.18333,N`). Giá trị chưa đối chiếu DB",
       "status": "TODO",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-05"
+      ],
       "memo": "Đối chiếu 開始測点位置＿緯度",
       "where": [
         "CSV 128104",
@@ -369,6 +431,9 @@
       "actual": "Format đúng (`139.36667,E`). Giá trị chưa đối chiếu DB",
       "status": "TODO",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-05"
+      ],
       "memo": "Đối chiếu 開始測点位置＿経度",
       "where": [
         "CSV 128104",
@@ -383,6 +448,10 @@
       "actual": "Mã số: `410101` (130609), `170100` (128104)",
       "status": "NG",
       "source": "設計 §3.4, Q&A No.18",
+      "reqIds": [
+        "FN2-06",
+        "DT-002"
+      ],
       "memo": "DT-002 chưa có nội dung / nơi lưu (Q5)",
       "where": [
         "CSV 130609",
@@ -397,6 +466,10 @@
       "actual": "Mã số: `4111`, `1711`",
       "status": "NG",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-06",
+        "DT-002"
+      ],
       "memo": "Như 4-7",
       "where": [
         "CSV 130609",
@@ -411,6 +484,10 @@
       "actual": "Mã số, trùng Ship (`1711`)",
       "status": "NG",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-06",
+        "DT-002"
+      ],
       "memo": "Như 4-7",
       "where": [
         "CSV 130609",
@@ -425,6 +502,9 @@
       "actual": "`EH0` (130609); `Ｓ５`, `Ｓ2.5` (128104) giữ nguyên DB",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-07"
+      ],
       "memo": "Toàn giác xem 2-5",
       "where": [
         "CSV 130609",
@@ -439,6 +519,9 @@
       "actual": "`RINKO-Profiler`, `ASTD152`",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-07"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -453,6 +536,9 @@
       "actual": "Khớp ở 12910 (12 profile) và 128104 (309/165/320/104/52/46)",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-07"
+      ],
       "memo": "",
       "where": [
         "CSV 12910",
@@ -467,6 +553,9 @@
       "actual": "Có",
       "status": "OK",
       "source": "Q&A No.25",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -482,6 +571,9 @@
       "actual": "Không có",
       "status": "Pending",
       "source": "Q&A No.17",
+      "reqIds": [
+        "FN2-03"
+      ],
       "memo": "Chốt cú pháp ghi đơn vị (Q4)",
       "where": [
         "CSV 130609",
@@ -497,6 +589,9 @@
       "actual": "Có",
       "status": "OK",
       "source": "docx",
+      "reqIds": [
+        "FN2-12"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -512,6 +607,9 @@
       "actual": "Khớp (xem 4-12)",
       "status": "OK",
       "source": "設計 §3.4",
+      "reqIds": [
+        "FN2-07"
+      ],
       "memo": "",
       "where": [
         "CSV 12910",
@@ -526,6 +624,9 @@
       "actual": "130609: `0.100`. 128104 (項目 `Depth_m`): dùng 深度, 0.000 → 308.000",
       "status": "OK",
       "source": "設計 §3.2",
+      "reqIds": [
+        "FN2-03"
+      ],
       "memo": "",
       "where": [
         "Source code",
@@ -541,6 +642,9 @@
       "actual": "130609: `26.0970`. 128104: 999.9999 vì t90 NULL (xem 5-13)",
       "status": "OK",
       "source": "設計 §3.2",
+      "reqIds": [
+        "FN2-03"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -555,6 +659,9 @@
       "actual": "`30.0400`; 128104: ~`33.6720`, khớp DB (33.672)",
       "status": "OK",
       "source": "設計 §3.2",
+      "reqIds": [
+        "FN2-03"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -570,6 +677,9 @@
       "actual": "Code ra `999.9999`",
       "status": "OK",
       "source": "設計 §3.1, Q&A No.24",
+      "reqIds": [
+        "FN2-02"
+      ],
       "memo": "Q&A No.24 đang xem lại giá trị (Q6)",
       "where": [
         "Source code",
@@ -584,6 +694,7 @@
       "actual": "Code **bỏ qua dòng** (không xuất)",
       "status": "Pending",
       "source": "–",
+      "reqIds": [],
       "memo": "Chốt xử lý Depth NULL (Q6)",
       "where": [
         "Source code"
@@ -597,6 +708,7 @@
       "actual": "Tăng dần, không đảo (128104)",
       "status": "OK",
       "source": "–",
+      "reqIds": [],
       "memo": "",
       "where": [
         "Source code",
@@ -611,6 +723,9 @@
       "actual": "Code bỏ điểm **≥ 2500 m**: `_section_points` → `_raw_level_points` dùng `_is_level` (`< 2500`). Chạy offline: 2500.0, 2500.3 bị bỏ",
       "status": "NG",
       "source": "設計 FN-001/002",
+      "reqIds": [
+        "FN2-13"
+      ],
       "memo": "Phát hiện khi test FN-001 3-10 (2026-11-25). DB có dữ liệu thật > 2500 m (vd FISID 105248, 深度 tới 3103 m) → CSV sẽ mất khoảng 600 m cuối. Sửa: CSV không áp `_LEVEL_LIMIT`",
       "where": [
         "Source code"
@@ -624,6 +739,7 @@
       "actual": "130609: 0.1, 0.2…",
       "status": "OK",
       "source": "設計 FN-002",
+      "reqIds": [],
       "memo": "",
       "where": [
         "CSV 130609"
@@ -637,6 +753,9 @@
       "actual": "Đúng",
       "status": "OK",
       "source": "docx",
+      "reqIds": [
+        "FN2-08"
+      ],
       "memo": "",
       "where": [
         "CSV 130609",
@@ -652,6 +771,9 @@
       "actual": "Sort theo 基本ID",
       "status": "OK",
       "source": "設計 §3.5",
+      "reqIds": [
+        "FN2-08"
+      ],
       "memo": "",
       "where": [
         "Source code"
@@ -665,6 +787,9 @@
       "actual": "128104: Temperature = 999.9999 ở 996/996 dòng. DB: t68 có 996/996, t90 = 0 (項目 `Temperature_t68_℃`)",
       "status": "Pending",
       "source": "設計 §3.1, §3.2; DB 2026-11-12",
+      "reqIds": [
+        "FN2-03"
+      ],
       "memo": "Code đúng thiết kế, nhưng spec thiếu case t68. Hỏi JAFIC: khi t90 NULL có dùng t68 không; xuất nguyên hay đổi sang t90 (T90 = T68 / 1.00024); tương tự 塩分＿‰. FN-001 cùng vấn đề",
       "where": [
         "CSV 128104",
@@ -679,6 +804,9 @@
       "actual": "128104: file 6 = DB 6",
       "status": "OK",
       "source": "DB 2026-11-12",
+      "reqIds": [
+        "FN2-01"
+      ],
       "memo": "130609 (26), 12910 (12) chưa so DB",
       "where": [
         "CSV 128104",
@@ -693,6 +821,9 @@
       "actual": "128104: 309/165/320/104/52/46, khớp DB",
       "status": "OK",
       "source": "DB 2026-11-12",
+      "reqIds": [
+        "FN2-01"
+      ],
       "memo": "",
       "where": [
         "CSV 128104",
@@ -707,6 +838,9 @@
       "actual": "128104: Salinity mẫu khớp. Time, Lat/Lon chưa so",
       "status": "TODO",
       "source": "別紙3 サンプルデータ",
+      "reqIds": [
+        "FN2-01"
+      ],
       "memo": "Gộp kiểm tra cùng 4-3 ~ 4-6",
       "where": [
         "CSV 128104",
@@ -721,6 +855,10 @@
       "actual": "Đúng theo code",
       "status": "TODO",
       "source": "構築仕様書 §12",
+      "reqIds": [
+        "FN2-10",
+        "SYS-03"
+      ],
       "memo": "Xác nhận trên S3 stg",
       "where": [
         "Source code",
@@ -735,6 +873,10 @@
       "actual": "Đúng theo code",
       "status": "TODO",
       "source": "構築仕様書 §12",
+      "reqIds": [
+        "FN2-10",
+        "SYS-03"
+      ],
       "memo": "Xác nhận trên S3 stg",
       "where": [
         "Source code",
@@ -749,6 +891,9 @@
       "actual": "Code lấy năm UTC của profile đầu theo 基本ID",
       "status": "TODO",
       "source": "構築仕様書 §12",
+      "reqIds": [
+        "SYS-04"
+      ],
       "memo": "Test: 基本ID nhỏ nhất không phải ngày sớm nhất; quan trắc 1/1 trước 09:00 JST",
       "where": [
         "Source code",
@@ -763,6 +908,9 @@
       "actual": "Tạo theo năm động, không giới hạn. 128104 (2024) sẽ vào thư mục 2024",
       "status": "TODO",
       "source": "構築仕様書 §12",
+      "reqIds": [
+        "SYS-02"
+      ],
       "memo": "Xác nhận dữ liệu cũ (2024) được đặt ở đâu",
       "where": [
         "Source code",
@@ -777,6 +925,9 @@
       "actual": "`text/csv` theo code",
       "status": "TODO",
       "source": "–",
+      "reqIds": [
+        "FN2-10"
+      ],
       "memo": "Xác nhận metadata object trên S3",
       "where": [
         "Source code",
@@ -791,6 +942,9 @@
       "actual": "Code không quản lý",
       "status": "TODO",
       "source": "構築仕様書 §12, Q&A No.7/20",
+      "reqIds": [
+        "SYS-05"
+      ],
       "memo": "Kiểm tra Transfer Family trên AWS",
       "where": [
         "Transfer Family (SFTP)"
@@ -804,6 +958,10 @@
       "actual": "Code copy + delete sang `LogicalDelition`",
       "status": "TODO",
       "source": "設計 §4, Q&A No.21",
+      "reqIds": [
+        "FN2-11",
+        "SYS-06"
+      ],
       "memo": "",
       "where": [
         "Source code",
@@ -818,6 +976,10 @@
       "actual": "Có log `archive` + 「既存ファイル…を移動しました」",
       "status": "TODO",
       "source": "設計 §4",
+      "reqIds": [
+        "FN2-11",
+        "SYS-06"
+      ],
       "memo": "",
       "where": [
         "Source code",
@@ -832,6 +994,10 @@
       "actual": "Đã đọc code: chỉ tìm trong `<thư mục của lần chạy>/<năm của CSV mới>/` → CSV cũ ở thư mục kia bị sót, FRA thấy 2 CSV",
       "status": "TODO",
       "source": "設計 §4",
+      "reqIds": [
+        "FN2-11",
+        "SYS-06"
+      ],
       "memo": "Nghi lỗi, ưu tiên test. Hình minh họa + bước tái hiện: tab **8-3 Bug chạy lại**",
       "where": [
         "Source code",
@@ -846,6 +1012,10 @@
       "actual": "Code chỉ archive theo năm của file mới → nghi còn sót file",
       "status": "TODO",
       "source": "設計 §4",
+      "reqIds": [
+        "FN2-11",
+        "SYS-06"
+      ],
       "memo": "Nghi lỗi, ưu tiên test",
       "where": [
         "Source code",
@@ -860,6 +1030,7 @@
       "actual": "So khớp `_{FISID}_` / `_{FISID}.`",
       "status": "TODO",
       "source": "–",
+      "reqIds": [],
       "memo": "",
       "where": [
         "Source code",
@@ -874,6 +1045,9 @@
       "actual": "Có `log_deliver` (start, query, csv_built, s3_put, end)",
       "status": "TODO",
       "source": "構築仕様書 §11",
+      "reqIds": [
+        "NF-03"
+      ],
       "memo": "Xác nhận trên CloudWatch",
       "where": [
         "Source code",
@@ -888,6 +1062,9 @@
       "actual": "Có `s3_put_failed`, `archive_failed`. Lỗi DB chưa test",
       "status": "TODO",
       "source": "構築仕様書 §11",
+      "reqIds": [
+        "NF-03"
+      ],
       "memo": "",
       "where": [
         "Source code",
@@ -902,6 +1079,9 @@
       "actual": "Không có trong IaC",
       "status": "TODO",
       "source": "構築仕様書 §11",
+      "reqIds": [
+        "NF-04"
+      ],
       "memo": "Kiểm tra trên AWS",
       "where": [
         "CloudWatch"
@@ -915,6 +1095,7 @@
       "actual": "–",
       "status": "TODO",
       "source": "構築仕様書 §13",
+      "reqIds": [],
       "memo": "Kiểm tra trên AWS",
       "where": [
         "IAM"
@@ -928,6 +1109,9 @@
       "actual": "–",
       "status": "TODO",
       "source": "–",
+      "reqIds": [
+        "NF-02"
+      ],
       "memo": "",
       "where": [
         "Lambda stg",

@@ -1,0 +1,577 @@
+{
+  "docId": "p1-requirements",
+  "phase": "P1",
+  "type": "req",
+  "title": "Phase01 要件一覧",
+  "info": [
+    {
+      "label": "対象範囲",
+      "html": "Fresco2の水産研究・教育機構システム連携機能: FN-001 TESAC通報, FN-002 FRAROMS送信"
+    },
+    {
+      "label": "参照資料",
+      "html": "別紙3 構築仕様書 (Ver.1.0, 2026-09-02), 別紙4 FN-001 機能設計書 (2026-08-26), 別紙5 FN-002 機能設計書 (2026-09-26), 新FRESCOデータ受け渡し方法案 docx"
+    },
+    {
+      "label": "見方",
+      "html": "各行は資料内の要件1件です。<b>ステータス</b>・<b>現状</b>欄は現在のコードとQAタブの結果に基づきます。<b>QA</b>欄は詳細な検証項目を示します（例：<code>F1 3-10</code> = FN-001タブの項目3-10）。"
+    },
+    {
+      "label": "更新日",
+      "html": "2026-12-07"
+    }
+  ],
+  "statuses": [
+    {
+      "code": "OK",
+      "name": "対応済",
+      "desc": "コードが要件どおりに実装済み。"
+    },
+    {
+      "code": "NG",
+      "name": "未対応",
+      "desc": "不足・誤りあり。修正・追加対応が必要。"
+    },
+    {
+      "code": "Pending",
+      "name": "確認待ち",
+      "desc": "要件が不明確。JAFIC様のご確認待ち。"
+    },
+    {
+      "code": "TODO",
+      "name": "未確認",
+      "desc": "実装済みだが実環境で未検証、またはインフラ作業が未確認。"
+    }
+  ],
+  "groups": [
+    {
+      "id": "G1",
+      "name": "1. 業務・機能（構築仕様書）"
+    },
+    {
+      "id": "G2",
+      "name": "2. インターフェース・データ・設定（構築仕様書）"
+    },
+    {
+      "id": "G3",
+      "name": "3. 非機能・インフラ（構築仕様書）"
+    },
+    {
+      "id": "G4",
+      "name": "4. FN-001 TESAC通報（機能設計書）"
+    },
+    {
+      "id": "G5",
+      "name": "5. FN-002 FRAROMS送信（機能設計書）"
+    }
+  ],
+  "rows": [
+    {
+      "id": "BR-001",
+      "group": "G1",
+      "requirement": "Fresco2へのデータ登録時に、TESACデータを気象庁へ送信",
+      "source": "構築仕様書 §5",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "基本IDごとにInput/TESACを作成し、メール送信済み。メール本文と送信方法（SES/SMTP）は確認待ち",
+      "qa": "F1 1-1, 4-3, 4-5",
+      "todo": "FN1-13 ~ FN1-17 を参照"
+    },
+    {
+      "id": "BR-002",
+      "group": "G1",
+      "requirement": "Fresco2へのデータ登録時に、水産研究・教育機構のFRAROMSへデータを送信",
+      "source": "構築仕様書 §5",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "CSVはS3に出力済み。フォーマット不備（`NumberOfProfiles` 行、Time(UTC)）あり、SFTPは未構築",
+      "qa": "F2 3-1, 4-2, 7-6",
+      "todo": "FN2-04、FN2-12、SYS-05 を参照"
+    },
+    {
+      "id": "OUT-001",
+      "group": "G1",
+      "requirement": "TESAC出力：TXT、1観測（基本ID）= 1ファイル、`tesac.c` で特徴点を抽出",
+      "source": "構築仕様書 §8",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "基本IDごとにファイルを分割し、バイナリ `tesac` を実行",
+      "qa": "F1 2-1, 3-13",
+      "todo": ""
+    },
+    {
+      "id": "OUT-002",
+      "group": "G1",
+      "requirement": "FRAROMS出力：CSV、1 FISIDの複数観測を1ファイルに集約",
+      "source": "構築仕様書 §8",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "サンプル3ファイルとも 1 FISID = 1ファイル",
+      "qa": "F2 2-1",
+      "todo": ""
+    },
+    {
+      "id": "IF-003",
+      "group": "G2",
+      "requirement": "AWSコンソールからLambdaを実行する手順書を用意",
+      "source": "構築仕様書 §10",
+      "fn": "共通",
+      "status": "NG",
+      "current": "READMEにeventの例あり。正式な手順書は未作成",
+      "qa": "F2 1-5",
+      "todo": "取扱説明書を作成"
+    },
+    {
+      "id": "DT-002",
+      "group": "G2",
+      "requirement": "マスタ：機関の英語名、船舶のIMO番号 / コールサイン（DB保存かJSONかは要協議）",
+      "source": "構築仕様書 §9",
+      "fn": "FN-001, FN-002",
+      "status": "NG",
+      "current": "マスタ未作成。CSVのInstitution/Ship/CallSignはコード値を出力。TESACは `SHIP XXXX`、`INST_XCTD` 固定",
+      "qa": "F1 3-1, 3-2; F2 4-7 ~ 4-9",
+      "todo": "お客様からマスタCSVをS3でご提供いただく（パスは設定で変更可能）。当面はダミーを使用"
+    },
+    {
+      "id": "DT-003",
+      "group": "G2",
+      "requirement": "設定値（TESAC送信先など）は設定ファイルで変更可能とし、開発時は本番宛てに送信しない",
+      "source": "構築仕様書 §9",
+      "fn": "FN-001",
+      "status": "TODO",
+      "current": "環境変数 `ADMIN_MAIL`、`TESAC_MAIL_TO`",
+      "qa": "F1 4-6, 4-7",
+      "todo": "テスト前に毎回 stg / prd のLambdaの設定値を確認"
+    },
+    {
+      "id": "NF-02",
+      "group": "G3",
+      "requirement": "別紙1 要件定義書 §3.4 の性能要件",
+      "source": "構築仕様書 §11",
+      "fn": "共通",
+      "status": "TODO",
+      "current": "タイムアウト60秒",
+      "qa": "F2 9-5",
+      "todo": "最大のFISIDで計測"
+    },
+    {
+      "id": "NF-03",
+      "group": "G3",
+      "requirement": "IAMユーザーで認証。監査ログはCloudWatchに保存し、操作ログと例外内容を明記したエラーログを出力",
+      "source": "構築仕様書 §11",
+      "fn": "共通",
+      "status": "TODO",
+      "current": "操作ログ（`log_deliver`）とエラーログあり",
+      "qa": "F2 9-1, 9-2",
+      "todo": "CloudWatchで確認"
+    },
+    {
+      "id": "NF-04",
+      "group": "G3",
+      "requirement": "CloudWatchでLambdaの監視を設定",
+      "source": "構築仕様書 §11",
+      "fn": "共通",
+      "status": "NG",
+      "current": "`template.yaml` にアラームなし",
+      "qa": "F2 9-3",
+      "todo": "アラーム（エラー、実行時間）を追加"
+    },
+    {
+      "id": "SYS-01",
+      "group": "G3",
+      "requirement": "開発中のFrescoシステム（別紙2）に配置",
+      "source": "構築仕様書 §12",
+      "fn": "共通",
+      "status": "NG",
+      "current": "現行アカウント `111111111111` で稼働中。新システム（検証系）のアカウントは `222222222222`",
+      "qa": "–",
+      "todo": "検証系へデプロイ"
+    },
+    {
+      "id": "SYS-02",
+      "group": "G3",
+      "requirement": "`JustFRAROMS`、`hasTesacFRAROMS`、`JustTesac` に年別フォルダ（2026〜2031、5年分）",
+      "source": "構築仕様書 §12",
+      "fn": "共通",
+      "status": "TODO",
+      "current": "ファイル出力時に年別フォルダを作成（事前作成はしない）",
+      "qa": "F2 7-4",
+      "todo": "空フォルダの事前作成が必要か確認"
+    },
+    {
+      "id": "SYS-03",
+      "group": "G3",
+      "requirement": "フォルダ振り分け：tesac+ & FRAROMS+ → `hasTesacFRAROMS`、FRAROMSのみ → `JustFRAROMS`、tesacのみ → `JustTesac`、全TESAC → `Tesac/`",
+      "source": "構築仕様書 §12",
+      "fn": "FN-001, FN-002",
+      "status": "TODO",
+      "current": "コード通り。`Tesac/` はルート直下だが、仕様書では `FRAROMS/` 配下",
+      "qa": "F1 4-1; F2 7-1, 7-2",
+      "todo": "S3で確認。`Tesac/` の位置を確認"
+    },
+    {
+      "id": "SYS-04",
+      "group": "G3",
+      "requirement": "フォルダの年 = FISID内の最初の観測日の年",
+      "source": "構築仕様書 §12",
+      "fn": "FN-002",
+      "status": "TODO",
+      "current": "基本ID順で最初のプロファイルのUTC年を使用",
+      "qa": "F2 7-3",
+      "todo": "最小の基本IDが最も早い日付でないケースをテスト"
+    },
+    {
+      "id": "SYS-05",
+      "group": "G3",
+      "requirement": "指定AWSアカウントのS3上にSFTPサイトを構築",
+      "source": "構築仕様書 §12",
+      "fn": "共通",
+      "status": "NG",
+      "current": "IaCにTransfer Family（サーバー、ユーザー、鍵）なし",
+      "qa": "F1 4-2; F2 7-6",
+      "todo": "検証系に構築。FRAに見せるフォルダを確認（`LogicalDelition`？）"
+    },
+    {
+      "id": "SYS-06",
+      "group": "G3",
+      "requirement": "FISID単位のデータ修正：旧ファイルを論理削除フォルダ（`LogicalDelition`）へ移動",
+      "source": "構築仕様書 §12",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "コピー＋削除は実装済み。不具合：再実行時にチェックボックスを変えると、別フォルダの旧CSVが残る",
+      "qa": "F2 8-1 ~ 8-4; Bugタブ 8-3",
+      "todo": "修正方針についてリーダーの確認待ち"
+    },
+    {
+      "id": "FN1-01",
+      "group": "G4",
+      "requirement": "FISID + 基本IDごとにInputファイルを作成し、`tesac.c` でTESACに変換",
+      "source": "FN-001 §1",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "`_input_file_records` → バイナリ `tesac`",
+      "qa": "F1 1-1, 2-1",
+      "todo": ""
+    },
+    {
+      "id": "FN1-02",
+      "group": "G4",
+      "requirement": "水温 / 塩分がNULL → `-999`",
+      "source": "FN-001 §3.1",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "`_fmt_obs` で `-999` を出力",
+      "qa": "F1 3-8",
+      "todo": "t68のみのデータ：F1 3-9 を参照"
+    },
+    {
+      "id": "FN1-03",
+      "group": "G4",
+      "requirement": "2500 mまでのデータのみ取得（`NMAX = 2500`）",
+      "source": "FN-001 §3.1",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "`_LEVEL_LIMIT = 2500`",
+      "qa": "F1 3-12",
+      "todo": ""
+    },
+    {
+      "id": "FN1-04",
+      "group": "G4",
+      "requirement": "深度：`Pressure_kPa` なら圧力、それ以外は深度を使用し、m単位に丸める",
+      "source": "FN-001 §3.2",
+      "fn": "FN-001",
+      "status": "NG",
+      "current": "圧力の分岐で1 mごとに集約されていない",
+      "qa": "F1 3-10; Bugタブ 3-10",
+      "todo": "`native.py` を修正。圧力の単位（kPa / dbar）を確認"
+    },
+    {
+      "id": "FN1-05",
+      "group": "G4",
+      "requirement": "DATE / TIME：観測開始年月日 + 時間（JST）をUTCに変換",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "サンプル3件でDBと一致",
+      "qa": "F1 3-5",
+      "todo": ""
+    },
+    {
+      "id": "FN1-06",
+      "group": "G4",
+      "requirement": "LAT / LON：`DDD.MMSS` → `DDD MM.MMM`",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "CSV 12910と一致",
+      "qa": "F1 3-6",
+      "todo": ""
+    },
+    {
+      "id": "FN1-07",
+      "group": "G4",
+      "requirement": "DATA_NUM = 2500 mより浅い点数、DEPTH = 海底深度（NULLなら省略）",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "NG",
+      "current": "DATA_NUMは正しい。**DEPTHなし**（海底深度をSELECTしていない）",
+      "qa": "F1 3-4, 3-7",
+      "todo": "SQLとInputファイルに海底深度を追加"
+    },
+    {
+      "id": "FN1-08",
+      "group": "G4",
+      "requirement": "SHIP = コールサイン（最大5文字）、INST = 測器コード。DT-002から取得",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "NG",
+      "current": "`XXXX`、`INST_XCTD` 固定",
+      "qa": "F1 3-1, 3-2",
+      "todo": "DT-002待ち"
+    },
+    {
+      "id": "FN1-09",
+      "group": "G4",
+      "requirement": "FACT_S（塩分係数）= 1",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "OK",
+      "current": "`FACTS 1`",
+      "qa": "F1 3-3",
+      "todo": ""
+    },
+    {
+      "id": "FN1-10",
+      "group": "G4",
+      "requirement": "ファイル名 `input_{FISID}_{基本ID}_{YYYYMMDDHHMMSS}.txt`、出力は `input` → `tesac` に置換",
+      "source": "FN-001 §3.4",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "フォーマット通り。タイムスタンプはJST",
+      "qa": "F1 2-2 ~ 2-4",
+      "todo": "JSTかUTCかを確認"
+    },
+    {
+      "id": "FN1-11",
+      "group": "G4",
+      "requirement": "1 m間隔でないデータ（例：10cm）：1 mごとに最も近い値を採用",
+      "source": "FN-001 §3.5",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "深度の分岐は正しい。FISID 105248は下降・上昇の両方を含むため、1 mごとに2回出力",
+      "qa": "F1 3-11, 3-14",
+      "todo": "JAFIC様に確認：下降のみ使用するか"
+    },
+    {
+      "id": "FN1-12",
+      "group": "G4",
+      "requirement": "Input + TESACをS3の `Tesac/` に保存し、FRAがSFTPでアクセス可能",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "TODO",
+      "current": "`Tesac/` に出力（TESACのみの場合は `JustTesac/` にも出力）",
+      "qa": "F1 4-1, 4-2",
+      "todo": "SYS-05に依存"
+    },
+    {
+      "id": "FN1-13",
+      "group": "G4",
+      "requirement": "気象庁へメール送信：基本IDごとに1通、本文 = TESACファイルの内容、件名 = 拡張子なしのファイル名",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "1ファイル1通。件名はコード通り。**本文は `TESAC_MAIL_CONTENT`**、TESACの内容は添付ファイルのみ",
+      "qa": "F1 4-3 ~ 4-5",
+      "todo": "TESACの内容をメール本文に入れる"
+    },
+    {
+      "id": "FN1-14",
+      "group": "G4",
+      "requirement": "JAFIC様の指示があるまで `kaikyou1@climar.kishou.go.jp` へ送信しない。開発時はテスト用アドレスへ送信",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "TODO",
+      "current": "`TESAC_MAIL_TO` に依存",
+      "qa": "F1 4-7",
+      "todo": "環境ごとに確認"
+    },
+    {
+      "id": "FN1-15",
+      "group": "G4",
+      "requirement": "AWSのサービスでメール送信（インフラ未整備の間はSun* / JAFIC様のメールサーバーを使用）",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "SMTP（`smtplib`）で送信",
+      "qa": "F1 4-8",
+      "todo": "検証系でSESかSMTPかを確認"
+    },
+    {
+      "id": "FN1-16",
+      "group": "G4",
+      "requirement": "送信したメール内容をAWSの機能で保存できること",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "件名・宛先のみログ出力",
+      "qa": "F1 4-9",
+      "todo": "確認：S3上のファイル＋ログで十分か"
+    },
+    {
+      "id": "FN1-17",
+      "group": "G4",
+      "requirement": "正式なメール件名 / 本文：気象庁と確定後、仕様書に追記",
+      "source": "FN-001 §3",
+      "fn": "FN-001",
+      "status": "Pending",
+      "current": "未定",
+      "qa": "F1 4-10",
+      "todo": "JAFIC様待ち"
+    },
+    {
+      "id": "FN2-01",
+      "group": "G5",
+      "requirement": "取得データはFN-001と同じ（登録管理、測点観測＿基本 / 項目 / データ）",
+      "source": "FN-002 §1",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "クエリを共通利用",
+      "qa": "–",
+      "todo": ""
+    },
+    {
+      "id": "FN2-02",
+      "group": "G5",
+      "requirement": "水温 / 塩分がNULL → `999.9999`",
+      "source": "FN-002 §3.1",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "仕様通り",
+      "qa": "F2 5-6",
+      "todo": "Depth NULLは未定義（F2 5-7）"
+    },
+    {
+      "id": "FN2-03",
+      "group": "G5",
+      "requirement": "Temp, Sal `Number(7,4)`、Depth `Number(5,3)`。DepthはFN-001と同様に圧力 / 深度から算出",
+      "source": "FN-002 §3.2",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "小数点以下の桁数は正しい",
+      "qa": "F2 5-3 ~ 5-5",
+      "todo": "t68のみのデータ：F2 5-13 を参照"
+    },
+    {
+      "id": "FN2-04",
+      "group": "G5",
+      "requirement": "Time(UTC) の形式 `YYYYMMDDTHH:mm:SS`（例：`20231121T01:57:17`）",
+      "source": "FN-002 §3.4",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "現在は `2024-09-02T23:07:00` を出力",
+      "qa": "F2 4-2",
+      "todo": "`_utc_iso` を修正"
+    },
+    {
+      "id": "FN2-05",
+      "group": "G5",
+      "requirement": "Latitude / Longitude：小数5桁の10進度（DD + MM/60 + SS/3600）",
+      "source": "FN-002 §3.4",
+      "fn": "FN-002",
+      "status": "TODO",
+      "current": "形式は正しい。値はDBと未照合",
+      "qa": "F2 4-5, 4-6",
+      "todo": ""
+    },
+    {
+      "id": "FN2-06",
+      "group": "G5",
+      "requirement": "Institution、Ship、CallSignはDT-002から取得",
+      "source": "FN-002 §3.4",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "コード値を出力中",
+      "qa": "F2 4-7 ~ 4-9",
+      "todo": "DT-002待ち"
+    },
+    {
+      "id": "FN2-07",
+      "group": "G5",
+      "requirement": "Station = 観測点番号、Instrument = 測器名、NumberOfLevels = 基本IDの行数",
+      "source": "FN-002 §3.4",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "仕様通り",
+      "qa": "F2 4-10 ~ 4-12",
+      "todo": "Stationが全角の場合：文字コードを確認（F2 2-5）"
+    },
+    {
+      "id": "FN2-08",
+      "group": "G5",
+      "requirement": "1 FISID = 1ファイル、プロファイルは基本ID順に連結",
+      "source": "FN-002 §3.5",
+      "fn": "FN-002",
+      "status": "OK",
+      "current": "仕様通り",
+      "qa": "F2 2-1, 5-12",
+      "todo": ""
+    },
+    {
+      "id": "FN2-09",
+      "group": "G5",
+      "requirement": "ファイル名 `fraroms_{FISID}_{YYYYMMDDHHMMSS}.csv`",
+      "source": "FN-002 §3.6",
+      "fn": "FN-002",
+      "status": "Pending",
+      "current": "フォーマット通り。タイムスタンプはJST",
+      "qa": "F2 2-2, 2-3",
+      "todo": "JSTかUTCかを確認"
+    },
+    {
+      "id": "FN2-10",
+      "group": "G5",
+      "requirement": "構築仕様書のフォルダ構成で保存",
+      "source": "FN-002 §3",
+      "fn": "FN-002",
+      "status": "TODO",
+      "current": "SYS-02 ~ SYS-04 を参照",
+      "qa": "F2 7-1 ~ 7-5",
+      "todo": ""
+    },
+    {
+      "id": "FN2-11",
+      "group": "G5",
+      "requirement": "データ修正：同じフォルダに同一FISIDのCSVがあれば論理削除後に新規追加。ファイル名をログ出力",
+      "source": "FN-002 §4",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "同じフォルダ内では正しく動作。チェックボックス変更 / 年変更時に旧ファイルが残る",
+      "qa": "F2 8-1 ~ 8-4",
+      "todo": "SYS-06と同様"
+    },
+    {
+      "id": "FN2-12",
+      "group": "G5",
+      "requirement": "docxの形式：1行目 `NumberOfProfiles,N`、ASCII、LF、カンマ区切り",
+      "source": "FN-002 §5, docx",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "**`NumberOfProfiles` 行がない**。ASCII / LF / カンマは正しい",
+      "qa": "F2 2-4 ~ 2-7, 3-1 ~ 3-3",
+      "todo": "1行目を追加。スペースと空行の扱いを確認"
+    },
+    {
+      "id": "FN2-13",
+      "group": "G5",
+      "requirement": "CSVでは深度制限なし（2500 mはTESACのみ）",
+      "source": "FN-001/002",
+      "fn": "FN-002",
+      "status": "NG",
+      "current": "CSVで2500 m以上の点を除外している",
+      "qa": "F2 5-9",
+      "todo": "CSVには `_LEVEL_LIMIT` を適用しない"
+    }
+  ],
+  "lang": "ja"
+}
